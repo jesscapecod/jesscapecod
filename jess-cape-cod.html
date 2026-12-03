@@ -172,8 +172,14 @@
   }
   .btn-coral{background:var(--coral);color:#fff}
   .btn-coral:hover{background:var(--coral-deep)}
+  .btn-main{
+    font-size:1.14rem;padding:16px 30px;min-height:60px;
+    box-shadow:0 14px 30px rgba(232,72,42,.38);
+  }
   .btn-white{background:#fff;color:var(--teal-deep);border:2px solid #fff}
   .btn-white:hover{background:var(--sun-soft);color:#231a00;border-color:var(--sun-soft)}
+  .btn-hero-ghost{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.85)}
+  .btn-hero-ghost:hover{background:rgba(255,255,255,.2)}
   .hero-meta{
     display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:.95rem;color:#eef8f6;
     border-top:1px solid rgba(255,255,255,.38);padding-top:18px;
@@ -294,6 +300,36 @@
   }
   .fact-list strong{display:block}
   .fact-list span{color:var(--ink-soft);font-size:.97rem}
+
+  /* Books corner */
+  .books{background:linear-gradient(180deg, #fff8ec 0%, var(--paper) 92%)}
+  @media (prefers-color-scheme: dark){.books{background:var(--paper)}}
+  .books-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:860px){.books-grid{grid-template-columns:1fr}}
+  .book-card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .book-card .spine{
+    width:44px;height:6px;border-radius:999px;background:var(--sun);margin-bottom:8px;
+  }
+  .book-card:nth-child(2) .spine{background:var(--coral)}
+  .book-card:nth-child(3) .spine{background:var(--teal-bright)}
+  .book-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;line-height:1.15;margin:0;letter-spacing:-.01em}
+  .book-card p{margin:0;color:var(--ink-soft);font-size:.99rem;line-height:1.55;flex:1}
+  .book-card a{color:var(--teal-bright);font-weight:700;text-underline-offset:3px}
+  @media (prefers-color-scheme: dark){.book-card a{color:var(--sun-soft)}}
+  .books-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px;text-align:center}
+  .books-note{max-width:620px;margin:14px auto 0;text-align:center;color:var(--ink-soft);font-size:1.02rem}
+
+  /* Give — Partners In Health */
+  .give{background:var(--teal-deep);color:#fff;text-align:center}
+  .give .kicker{color:var(--sun)}
+  .give-inner{max-width:680px;margin:0 auto}
+  .give p{color:#e8f7f4;font-size:1.1rem;margin:0 auto 10px;max-width:580px}
+  .give-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .btn-sun{background:var(--sun);color:#231a00}
+  .btn-sun:hover{background:var(--sun-soft)}
 
   /* Heart */
   .heart{background:var(--paper-2)}
@@ -432,7 +468,9 @@
       <a href="#cape">Cape Life</a>
       <a href="#eats">Good Eats</a>
       <a href="#milano">Milano</a>
+      <a href="#books">Books</a>
       <a href="#heart">What Matters</a>
+      <a href="#give">Partners In Health</a>
       <a href="#note">Leave a Note</a>
       <a class="btn-mail" href="mailto:jk@jesscapecod.com">jk@jesscapecod.com</a>
     </nav>
@@ -448,10 +486,11 @@
     <div class="wrap hero-inner">
       <span class="hero-badge">Orleans &bull; Cape Cod &bull; Massachusetts</span>
       <h1>Jess.<br><span class="pop">Cape Cod</span> is home.</h1>
-      <p class="lead">Welcome to my little corner of the internet. I wanted it simple and bright, warm as a home-cooked meal. Ocean air, quiet mornings, fresh flowers, and home with my cat Milano. You're welcome here.</p>
+      <p class="lead">Welcome to my little corner of the internet — my home online, a place to be found and a way to say hello. I wanted it simple and bright, warm as a home-cooked meal. Ocean air, quiet mornings, fresh flowers, and home with my cat Milano. You're welcome here.</p>
       <div class="hero-actions">
-        <a class="btn btn-coral" href="mailto:jk@jesscapecod.com">Get in touch</a>
-        <a class="btn btn-white" href="#milano">Meet Milano</a>
+        <a class="btn btn-coral btn-main" href="#note">Say hello — leave a note</a>
+        <a class="btn btn-white" href="https://www.pih.org" target="_blank" rel="noopener">Support Partners In Health</a>
+        <a class="btn btn-hero-ghost" href="#milano">Meet Milano</a>
       </div>
       <div class="hero-meta">
         <span>Website: <a href="https://jesscapecod.com">jesscapecod.com</a></span>
@@ -630,6 +669,41 @@
     </div>
   </section>
 
+  <!-- BOOKS CORNER -->
+  <section class="books" id="books">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The books corner</p>
+        <h2>Always a book within reach</h2>
+        <p>I love books, and I love good design — clean pages, open space, less is more. There's always something open on the table at home, usually with Milano sitting right on it.</p>
+      </div>
+      <div class="books-grid">
+        <article class="book-card">
+          <span class="spine" aria-hidden="true"></span>
+          <h3>A novel to get lost in</h3>
+          <p>For quiet nights in — the kind of story I don't want to put down, read a little too late, with a cat asleep nearby.</p>
+          <a href="#note" data-note-topic="A book recommendation">Swap a recommendation &rarr;</a>
+        </article>
+        <article class="book-card">
+          <span class="spine" aria-hidden="true"></span>
+          <h3>The sea, and Cape Cod</h3>
+          <p>Books about the ocean, the coast, and life by the water. The salt air finds its way onto the shelf, too.</p>
+          <a href="#note" data-note-topic="A book recommendation">Tell me your favorite &rarr;</a>
+        </article>
+        <article class="book-card">
+          <span class="spine" aria-hidden="true"></span>
+          <h3>Beautiful, simple design</h3>
+          <p>Books that are lovely to hold and look at, not just to read. Good design earns its place, on a page and in a home.</p>
+          <a href="#note" data-note-topic="A book recommendation">Share one I should find &rarr;</a>
+        </article>
+      </div>
+      <p class="books-note">Reading something good right now? I'd love to hear about it. A recommendation from a real person beats any list.</p>
+      <div class="books-actions">
+        <a class="btn btn-coral" href="#note" data-note-topic="A book recommendation">Tell me what you're reading</a>
+      </div>
+    </div>
+  </section>
+
   <!-- HEART -->
   <section class="heart" id="heart">
     <div class="wrap">
@@ -646,6 +720,7 @@
         <div class="heart-box">
           <h3>Partners In Health</h3>
           <p>Proud support for Partners In Health, which brings real health care to people who need it most, all over the world. Learn more at <a href="https://www.pih.org" target="_blank" rel="noopener">pih.org</a>.</p>
+          <p style="margin-top:14px"><a class="btn btn-teal" href="https://www.pih.org" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">Help bring health care to people who need it</a></p>
         </div>
         <div class="heart-box">
           <h3>Connection matters</h3>
@@ -659,6 +734,20 @@
           <h3>Football, always</h3>
           <p>Football, the NFL, and above all the New England Patriots. Fall Sundays are for game day at home, snacks on the table, and cheering like it matters, because around here, it does. Win or lose, Patriots through and through.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVE — PARTNERS IN HEALTH -->
+  <section class="give" id="give">
+    <div class="wrap give-inner">
+      <p class="kicker">Partners In Health</p>
+      <h2>Help bring health care to people who need it most</h2>
+      <p>Partners In Health brings real health care to people all over the world who need it most. It's a cause close to my heart, and supporting it means a lot to me.</p>
+      <p>If you're stopping by and want to do a little good while you're here, this is the button.</p>
+      <div class="give-actions">
+        <a class="btn btn-sun btn-main" href="https://www.pih.org" target="_blank" rel="noopener">Go to Partners In Health &rarr;</a>
+        <a class="btn btn-hero-ghost" href="#note">Say hello instead</a>
       </div>
     </div>
   </section>
@@ -718,6 +807,7 @@
               <select id="noteTopic" name="topic">
                 <option>Just saying hello</option>
                 <option>A question</option>
+                <option>A book recommendation</option>
                 <option>Partners In Health</option>
                 <option>Something else</option>
               </select>
@@ -782,6 +872,14 @@
           navLinks.classList.remove('open');
           menuBtn.setAttribute('aria-expanded','false');
         }
+      });
+    }
+
+    var topicLinks = document.querySelectorAll('[data-note-topic]');
+    for(var ti = 0; ti < topicLinks.length; ti++){
+      topicLinks[ti].addEventListener('click', function(){
+        var sel = document.getElementById('noteTopic');
+        if(sel) sel.value = this.getAttribute('data-note-topic');
       });
     }
 
