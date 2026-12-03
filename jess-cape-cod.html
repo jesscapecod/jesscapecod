@@ -195,6 +195,21 @@
   .bulb{animation:twinkle 2.8s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4}}
 
+  /* This week's mantra */
+  .mantra{padding:54px 0 46px;text-align:center;background:var(--paper)}
+  .mantra-inner{max-width:680px}
+  .mantra .kicker{margin-bottom:14px}
+  .mantra blockquote{margin:0;padding:0}
+  .mantra blockquote p{
+    font-family:"Bricolage Grotesque",sans-serif;
+    font-size:clamp(1.65rem,4.2vw,2.35rem);
+    line-height:1.25;letter-spacing:-.015em;font-weight:700;
+    margin:0;color:var(--ink);
+  }
+  .mantra blockquote p::before{content:"“ ";color:var(--coral)}
+  .mantra blockquote p::after{content:" ”";color:var(--coral)}
+  .mantra-wave{margin:18px auto 0;color:var(--teal-bright);font-size:1.1rem;letter-spacing:.35em;line-height:1}
+
   /* This weekend — events */
   .weekend{background:linear-gradient(180deg, #fff6e9 0%, var(--paper) 95%)}
   @media (prefers-color-scheme: dark){.weekend{background:var(--paper)}}
@@ -513,7 +528,7 @@
     <div class="wrap hero-inner">
       <span class="hero-badge">Orleans &bull; Cape Cod &bull; Massachusetts</span>
       <h1>Jess.<br><span class="pop">Cape Cod</span> is home.</h1>
-      <p class="lead">Welcome to my little corner of the internet — my home online, a place to be found and a way to say hello. I wanted it simple and bright, warm as a home-cooked meal. Ocean air, quiet mornings, fresh flowers, and home with my cat Milano. You're welcome here.</p>
+      <p class="lead">Welcome to my little corner of the internet — my home online, a place to be found and a way to say hello. Warm as a home-cooked meal. Ocean air, quiet mornings, fresh flowers, and home with my cat Milano. You're welcome here.</p>
       <div class="hero-actions">
         <a class="btn btn-coral btn-main" href="#note">Say hello — leave a note</a>
         <a class="btn btn-white" href="https://www.pih.org" target="_blank" rel="noopener">Support Partners In Health</a>
@@ -533,6 +548,17 @@
       <span>Skaket Beach &#10022; Ocean Air &#10022; Orleans, Massachusetts &#10022; Home with Milano &#10022; jesscapecod.com &#10022;&nbsp;</span>
     </div>
   </div>
+
+  <!-- THIS WEEK'S MANTRA -->
+  <section class="mantra" aria-label="This week's mantra">
+    <div class="wrap mantra-inner">
+      <p class="kicker">This week&rsquo;s mantra</p>
+      <blockquote>
+        <p>The ocean keeps no schedule, and neither does healing.</p>
+      </blockquote>
+      <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
+    </div>
+  </section>
 
   <!-- THIS WEEKEND -->
   <section class="weekend" id="weekend">
