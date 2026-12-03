@@ -12,19 +12,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --teal:#0b4f5a;
-    --teal-deep:#07333d;
-    --teal-bright:#0e7c86;
-    --coral:#ff5c39;
+    --teal:#0d6273;
+    --teal-deep:#0a4250;
+    --teal-bright:#14919e;
+    --coral:#ff6542;
     --coral-deep:#e8482a;
-    --sun:#ffb81c;
+    --sun:#ffc233;
     --sun-soft:#ffd166;
-    --paper:#fffaf0;
-    --paper-2:#eaf6f3;
-    --ink:#13252e;
-    --ink-soft:#3d5561;
+    --paper:#fffdf6;
+    --paper-2:#eefaf6;
+    --ink:#10222b;
+    --ink-soft:#2f4a56;
     --card:#ffffff;
-    --line:rgba(11,79,90,.14);
+    --line:rgba(13,98,115,.16);
     --radius:20px;
   }
   @media (prefers-color-scheme: dark){
@@ -106,19 +106,39 @@
     .nav-links a.btn-mail{margin-left:0}
   }
 
-  /* Hero */
+  /* Hero — bright solid panel over a softened photo so text always reads clearly */
   .hero{
-    position:relative;color:#fff;isolation:isolate;
-    background:var(--teal-deep);
+    position:relative;color:var(--ink);isolation:isolate;
+    background:#dff3ef;
+    padding:52px 0 60px !important;
   }
-  .hero-media{position:absolute;inset:0;z-index:-2}
-  .hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .hero-media img{
+    width:100%;height:100%;object-fit:cover;object-position:center 58%;
+    filter:brightness(1.14) saturate(1.02) contrast(.88);
+    transform:scale(1.02);
+  }
   .hero-media::after{
     content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg, rgba(7,51,61,.18) 0%, rgba(7,51,61,.08) 34%, rgba(7,51,61,.78) 82%, rgba(7,51,61,.94) 100%),
-               linear-gradient(90deg, rgba(7,51,61,.55) 0%, rgba(7,51,61,0) 58%);
+    background:linear-gradient(180deg, rgba(255,253,246,.38) 0%, rgba(255,253,246,.14) 42%, rgba(255,253,246,.28) 100%);
   }
-  .hero-inner{padding:84px 0 56px;max-width:760px}
+  .hero-inner{
+    background:#fffef9;color:var(--ink);
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:28px;
+    box-shadow:0 24px 55px rgba(10,66,80,.24);
+    padding:38px 40px 30px !important;
+    max-width:660px;margin-right:auto;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero-inner{background:var(--card);border-color:var(--line)}
+    .hero-media img{filter:brightness(.92) saturate(1) contrast(.95)}
+    .hero-media::after{background:linear-gradient(180deg, rgba(12,34,41,.28) 0%, rgba(12,34,41,.12) 100%)}
+  }
+  @media (max-width:640px){
+    .hero{padding:28px 0 36px !important}
+    .hero-inner{padding:28px 22px 24px !important;border-radius:22px}
+  }
   .hero-badge{
     display:inline-flex;align-items:center;gap:8px;
     background:var(--sun);color:#231a00;font-weight:800;
@@ -127,15 +147,18 @@
   }
   .hero h1{
     font-family:"Bricolage Grotesque",sans-serif;
-    font-size:clamp(3rem,9vw,5.6rem);
-    line-height:.92;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;
+    font-size:clamp(2.85rem,8vw,5rem);
+    line-height:.95;letter-spacing:-.03em;margin:0 0 18px;font-weight:800;
+    color:var(--teal-deep);
   }
-  .hero h1 .pop{color:var(--sun-soft)}
+  @media (prefers-color-scheme: dark){.hero h1{color:var(--ink)}}
+  .hero h1 .pop{color:var(--coral-deep)}
+  @media (prefers-color-scheme: dark){.hero h1 .pop{color:var(--sun-soft)}}
   .hero p.lead{
-    font-size:clamp(1.08rem,2.4vw,1.3rem);line-height:1.55;
-    max-width:560px;margin:0 0 28px;color:#eef8f6;font-weight:500;
+    font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.6;
+    max-width:560px;margin:0 0 28px;color:var(--ink-soft);font-weight:500;
   }
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     text-decoration:none;font-weight:700;border-radius:999px;
@@ -143,13 +166,15 @@
   }
   .btn-coral{background:var(--coral);color:#fff}
   .btn-coral:hover{background:var(--coral-deep)}
-  .btn-white{background:#fff;color:var(--teal-deep)}
-  .btn-white:hover{background:var(--sun-soft);color:#231a00}
+  .btn-white{background:var(--paper-2);color:var(--teal-deep);border:2px solid var(--teal)}
+  .btn-white:hover{background:var(--sun-soft);color:#231a00;border-color:var(--sun-soft)}
+  @media (prefers-color-scheme: dark){.btn-white{color:var(--ink)}}
   .hero-meta{
-    display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:.95rem;color:#d7ecea;
-    border-top:1px solid rgba(255,255,255,.22);padding-top:18px;
+    display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:.95rem;color:var(--ink-soft);
+    border-top:1px solid var(--line);padding-top:18px;
   }
-  .hero-meta a{color:#fff;text-decoration-color:var(--sun);text-underline-offset:4px}
+  .hero-meta a{color:var(--teal-deep);text-decoration-color:var(--sun);text-underline-offset:4px}
+  @media (prefers-color-scheme: dark){.hero-meta a{color:var(--ink)}}
 
   section{padding:72px 0}
   .section-head{max-width:640px;margin-bottom:32px}
@@ -187,9 +212,9 @@
   @media (prefers-color-scheme: dark){.chip b{color:var(--sun)}}
 
   /* Cape cards */
-  .cape{background:var(--teal);color:#fff}
+  .cape{background:#0e6a7d;color:#fff}
   .cape .kicker{color:var(--sun)}
-  .cape .section-head p{color:#cfe8e4}
+  .cape .section-head p{color:#e8f7f4}
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:840px;margin:0 auto}
   @media (max-width:900px){.cards{grid-template-columns:1fr}}
   .card{
@@ -270,7 +295,7 @@
   @media (prefers-color-scheme: dark){.heart-box a{color:var(--sun-soft)}}
 
   /* Ticker */
-  .ticker{background:var(--coral);color:#fff;overflow:hidden;padding:12px 0}
+  .ticker{background:var(--coral-deep);color:#fff;overflow:hidden;padding:12px 0}
   .ticker-track{display:flex;width:max-content;animation:ticker-scroll 30s linear infinite}
   .ticker-track span{
     white-space:nowrap;font-weight:800;font-size:.85rem;
@@ -355,7 +380,7 @@
 
   /* Contact */
   .contact{
-    background:linear-gradient(135deg, var(--coral) 0%, #ff7a2f 52%, var(--sun) 130%);
+    background:linear-gradient(135deg, #e8482a 0%, #f95d2e 52%, #ff8a1f 130%);
     color:#fff;text-align:center;
   }
   .contact h2{font-size:clamp(2.4rem,6vw,3.8rem)}
