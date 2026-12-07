@@ -353,11 +353,13 @@
     background:linear-gradient(180deg, rgba(0,60,120,0), rgba(0,60,120,.14));
     pointer-events:none;
   }
-  .postit p{
-    font-family:"Caveat",cursive;font-weight:700;
-    font-size:clamp(2rem,7.2vw,2.75rem);
-    line-height:1.15;text-align:center;
-    color:#0d2c4e;margin:0;
+  /* The mantra lettering is the real photo (black script on white);
+     multiply blending drops the white into the blue paper, so the
+     lettering looks written straight onto the note. */
+  .postit-lettering{
+    display:block;
+    width:100%;height:auto;
+    mix-blend-mode:multiply;
     transform:rotate(-1deg);
   }
 
@@ -812,7 +814,7 @@
       <div class="mantra-scene">
         <img loading="lazy" class="mantra-scene-photo" src="/img-537703ffff.jpg" alt="Sunset over the tidal flats, the low sun glowing gold through thin clouds and reflecting in a winding channel of water on the sand" width="760" height="1013" loading="lazy" />
         <div class="postit">
-          <p>Always believe in magic</p>
+          <img loading="lazy" class="postit-lettering" src="/img-33779b11a9.jpg" alt="Always believe in magic" width="690" height="252" />
         </div>
       </div>
       <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
