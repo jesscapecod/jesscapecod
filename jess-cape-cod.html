@@ -323,6 +323,14 @@
     box-shadow:0 18px 38px rgba(11,79,90,.16);
     transform:rotate(-.6deg);
   }
+  /* Sunset photo tucked under the mantra, small and framed like the other prints */
+  .mantra-photo{
+    width:min(300px,76%);height:auto;margin:26px auto 0;
+    border:5px solid #fff;border-radius:14px;
+    box-shadow:0 16px 34px rgba(11,79,90,.20);
+    transform:rotate(1deg);
+  }
+  @media (prefers-color-scheme: dark){.mantra-photo{border-color:var(--card)}}
 
   /* This weekend — events */
   .weekend{background:linear-gradient(180deg, #fff6e9 0%, var(--paper) 95%)}
@@ -760,6 +768,7 @@
     <div class="wrap mantra-inner">
       <p class="kicker">This week&rsquo;s mantra</p>
       <img loading="lazy" class="mantra-img" src="/img-806729900a.jpg" alt="Hand-lettered sign reading &ldquo;Always believe in magic&rdquo;" width="690" height="419" />
+      <img loading="lazy" class="mantra-photo" src="/img-537703ffff.jpg" alt="Sunset over the tidal flats, the low sun glowing gold through thin clouds and reflecting in a winding channel of water on the sand" width="760" height="1013" loading="lazy" />
       <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
     </div>
   </section>
@@ -775,18 +784,18 @@
       </div>
       <div class="event-grid">
         <article class="event-card">
-          <span class="event-date">Friday &bull; Dec 4</span>
-          <h3>Holiday First Friday &amp; Tree Lighting</h3>
-          <p class="event-meta">3&ndash;7 PM <span>&bull;</span> Downtown Orleans, Village Green &amp; Veterans Park</p>
-          <p class="desc">Holiday shopping, pop-ups, art, and music all through downtown, with free trolley rides to get around. The tree lighting tops it off at 7:30 PM.</p>
-          <a class="btn btn-teal" href="https://www.capecodchamber.org/event/first-friday-holiday-edition/52254/" target="_blank" rel="noopener">Event details &rarr;</a>
+          <span class="event-date">Saturday &bull; Dec 12</span>
+          <h3>Orleans Yoga Annual Holiday Open House</h3>
+          <p class="event-meta">12:00&ndash;3:00 PM <span>&bull;</span> Orleans Yoga, 85 Route 6A, Orleans</p>
+          <p class="desc">The annual holiday open house at Orleans Yoga on Route 6A. A warm, easy stop on a December Saturday — come by, say hello, and see the studio.</p>
+          <a class="btn btn-teal" href="https://www.orleansyoga.com/events?category=Workshop" target="_blank" rel="noopener">Event details &rarr;</a>
         </article>
         <article class="event-card sat">
-          <span class="event-date">Saturday &bull; Dec 5</span>
-          <h3>Santa Stampede 5K</h3>
-          <p class="event-meta">10 AM <span>&bull;</span> The Barley Neck Inn, Beach Road, East Orleans</p>
-          <p class="desc">A holiday-themed 5K run and walk that starts and finishes at The Barley Neck Inn. Put on something festive and join in, or just come cheer. Organized by the Orleans Chamber of Commerce and sponsored by Friends&rsquo; Marketplace.</p>
-          <a class="btn btn-teal" href="https://biib.run/race/santa-stampede-orleans-orleans-massachusetts-92" target="_blank" rel="noopener">Race details &amp; sign-up &rarr;</a>
+          <span class="event-date">Sunday &bull; Dec 13</span>
+          <h3>Outer Cape Chorale: Castles and Revelry</h3>
+          <p class="event-meta">3:00 PM <span>&bull;</span> Nauset Regional High School, Eastham <span>&bull;</span> FREE</p>
+          <p class="desc">The Outer Cape Chorale's holiday concert, just up the road in Eastham at Nauset Regional High School. Free, and a lovely way to spend a Sunday afternoon.</p>
+          <a class="btn btn-teal" href="https://www.outercapechorale.org" target="_blank" rel="noopener">Concert details &rarr;</a>
         </article>
       </div>
     </div>
@@ -797,41 +806,42 @@
     <div class="wrap">
      <div class="board">
       <div class="section-head">
-        <p class="kicker">This Sunday &bull; December 6</p>
+        <p class="kicker">This week &bull; December 13</p>
         <h2>Sunday football picks</h2>
         <p>Who do you think is going to win? Tap a team and your pick lands in the note form below, ready to send.</p>
       </div>
       <article class="pick-featured">
-        <span class="pick-tag">Jess&rsquo;s pick &bull; 4:25 PM ET &bull; Gillette Stadium &bull; CBS</span>
-        <h3>Buffalo Bills at New England Patriots</h3>
+        <span class="pick-tag">🏈✨🌟 Thursday Night Lights 🏈✨🌟</span>
+        <h3>Minnesota Vikings at New England Patriots</h3>
+        <p style="font-size:1.3rem;font-weight:700;margin:0 0 14px">Thu, Dec 10 &bull; 8:15 PM ET &bull; Gillette Stadium &bull; Prime Video</p>
         <div class="pick-btns">
-          <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Buffalo Bills to beat the New England Patriots">Buffalo Bills</a>
-          <a class="pick-btn jess-pick" href="#note" data-note-topic="My Sunday pick" data-note-pick="New England Patriots to beat the Buffalo Bills">New England Patriots &#10022;</a>
+          <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Minnesota Vikings to beat the New England Patriots">Minnesota Vikings</a>
+          <a class="pick-btn jess-pick" href="#note" data-note-topic="My Sunday pick" data-note-pick="New England Patriots to beat the Minnesota Vikings">New England Patriots &#10022;</a>
         </div>
       </article>
       <div class="pick-list">
         <div class="pick-row">
           <span class="pick-time">1:00 PM</span>
-          <span class="pick-match">Jacksonville Jaguars at Chicago Bears &bull; Soldier Field &bull; FOX</span>
+          <span class="pick-match">Kansas City Chiefs at Cincinnati Bengals &bull; Paycor Stadium &bull; FOX</span>
           <span class="pick-btns">
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Jacksonville Jaguars to beat the Chicago Bears">Jaguars</a>
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Chicago Bears to beat the Jacksonville Jaguars">Bears</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Kansas City Chiefs to beat the Cincinnati Bengals">Chiefs</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Cincinnati Bengals to beat the Kansas City Chiefs">Bengals</a>
           </span>
         </div>
         <div class="pick-row">
-          <span class="pick-time">1:00 PM</span>
-          <span class="pick-match">San Francisco 49ers at New York Giants &bull; MetLife Stadium &bull; FOX</span>
+          <span class="pick-time">4:25 PM</span>
+          <span class="pick-match">Los Angeles Rams at San Francisco 49ers &bull; Levi's Stadium &bull; FOX</span>
           <span class="pick-btns">
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="San Francisco 49ers to beat the New York Giants">49ers</a>
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="New York Giants to beat the San Francisco 49ers">Giants</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Los Angeles Rams to beat the San Francisco 49ers">Rams</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="San Francisco 49ers to beat the Los Angeles Rams">49ers</a>
           </span>
         </div>
         <div class="pick-row">
-          <span class="pick-time">1:00 PM</span>
-          <span class="pick-match"><span style="color:#c22f1d">Wild Card:</span> Cincinnati Bengals at Cleveland Browns &bull; Huntington Bank Field &bull; CBS</span>
+          <span class="pick-time">8:20 PM</span>
+          <span class="pick-match"><span style="color:#c22f1d">Wild Card:</span> Buffalo Bills at Green Bay Packers &bull; Lambeau Field &bull; NBC</span>
           <span class="pick-btns">
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Cincinnati Bengals to beat the Cleveland Browns">Bengals</a>
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Cleveland Browns to beat the Cincinnati Bengals">Browns</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Buffalo Bills to beat the Green Bay Packers">Bills</a>
+            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Green Bay Packers to beat the Buffalo Bills">Packers</a>
           </span>
         </div>
       </div>
@@ -980,6 +990,10 @@
             <span class="fact-num">3</span>
             <div><strong>Best part of home</strong><span>Home is better with Milano in it. Simple as that.</span></div>
           </li>
+          <li>
+            <span class="fact-num">4</span>
+            <div><strong>Fetch champion</strong><span>Milano loves to play fetch, and he will happily keep it going for hours on end.</span></div>
+          </li>
         </ul>
       </div>
     </div>
@@ -1003,13 +1017,13 @@
       </div>
       <article class="now-reading">
         <div class="now-reading-cover">
-          <img loading="lazy" src="/img-de2c91e09f.jpg" alt="Cover of I Guess I Haven't Learned That Yet by Shauna Niequist, with the title in red, peach, and blue lettering on a cream background" width="640" height="640" loading="lazy" />
+          <img loading="lazy" src="/img-f3f93ff9bb.jpg" alt="Cover of To Repair the World by Paul Farmer, with the title above a cracked globe and the words Paul Farmer Speaks to the Next Generation" width="294" height="482" loading="lazy" />
         </div>
         <div>
           <span class="now-reading-label">Right now I'm reading</span>
-          <h3>I Guess I Haven&rsquo;t Learned That Yet</h3>
-          <p class="byline">by <span>Shauna Niequist</span></p>
-          <p class="desc">Discovering new ways of living when the old ways stop working. This is the one open on the table at home right now.</p>
+          <h3>To Repair the World</h3>
+          <p class="byline">by <span>Dr. Paul Farmer</span></p>
+          <p class="desc">Speeches and writings from the co-founder of Partners In Health, speaking to the next generation about health care, justice, and showing up for people. This is the one open on the table at home right now.</p>
         </div>
       </article>
       <div class="swap-strip">
