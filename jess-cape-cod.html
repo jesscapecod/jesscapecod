@@ -314,23 +314,52 @@
   .mantra blockquote p::before{content:"“ ";color:var(--coral)}
   .mantra blockquote p::after{content:" ”";color:var(--coral)}
   .mantra-wave{margin:18px auto 0;color:var(--teal-bright);font-size:1.1rem;letter-spacing:.35em;line-height:1}
-  /* Matted print look: the artwork is black on white, so it keeps a white
-     matte in both color schemes, like the Sunday whiteboard below. */
-  .mantra-img{
-    width:min(430px,88%);height:auto;margin:6px auto 0;
-    background:#fff;padding:16px 18px;
-    border:1px solid var(--line);border-radius:10px;
-    box-shadow:0 18px 38px rgba(11,79,90,.16);
-    transform:rotate(-.6deg);
+  /* Post-it note: this week's mantra handwritten on a bright blue sticky
+     note, taped over the sunset photo like a card pinned to a picture.
+     The note stays bright blue in both color schemes, like real paper. */
+  .mantra-scene{
+    position:relative;
+    width:min(460px,92%);
+    margin:12px auto 0;
   }
-  /* Sunset photo tucked under the mantra, small and framed like the other prints */
-  .mantra-photo{
-    width:min(300px,76%);height:auto;margin:26px auto 0;
-    border:5px solid #fff;border-radius:14px;
-    box-shadow:0 16px 34px rgba(11,79,90,.20);
-    transform:rotate(1deg);
+  .mantra-scene-photo{
+    width:100%;height:auto;
+    border-radius:8px;
+    box-shadow:0 20px 42px rgba(11,79,90,.24);
   }
-  @media (prefers-color-scheme: dark){.mantra-photo{border-color:var(--card)}}
+  .postit{
+    position:absolute;
+    left:50%;top:15%;
+    width:66%;
+    aspect-ratio:1/1;
+    transform:translateX(-50%) rotate(-2.5deg);
+    background:linear-gradient(165deg,#5db9ff 0%,#38a8f8 55%,#2b9bf2 100%);
+    box-shadow:0 16px 28px rgba(8,42,74,.38), 0 3px 8px rgba(8,42,74,.22);
+    display:flex;align-items:center;justify-content:center;
+    padding:36px 20px 22px;
+  }
+  /* Tape strip across the top of the note */
+  .postit::before{
+    content:"";position:absolute;
+    top:-15px;left:50%;
+    width:52%;height:32px;
+    transform:translateX(-50%) rotate(-2deg);
+    background:linear-gradient(180deg, rgba(250,246,224,.94), rgba(243,236,205,.86));
+    box-shadow:0 2px 5px rgba(8,42,74,.18);
+  }
+  /* Soft shading along the note's bottom edge, like paper lifting */
+  .postit::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
+    background:linear-gradient(180deg, rgba(0,60,120,0), rgba(0,60,120,.14));
+    pointer-events:none;
+  }
+  .postit p{
+    font-family:"Caveat",cursive;font-weight:700;
+    font-size:clamp(2rem,7.2vw,2.75rem);
+    line-height:1.15;text-align:center;
+    color:#0d2c4e;margin:0;
+    transform:rotate(-1deg);
+  }
 
   /* This weekend — events */
   .weekend{background:linear-gradient(180deg, #fff6e9 0%, var(--paper) 95%)}
@@ -780,8 +809,12 @@
   <section class="mantra" aria-label="This week's mantra">
     <div class="wrap mantra-inner">
       <p class="kicker">This week&rsquo;s mantra</p>
-      <img loading="lazy" class="mantra-img" src="/img-29faae3246.jpg" alt="Hand-lettered sign reading &ldquo;Always believe in magic&rdquo;" width="690" height="403" />
-      <img loading="lazy" class="mantra-photo" src="/img-537703ffff.jpg" alt="Sunset over the tidal flats, the low sun glowing gold through thin clouds and reflecting in a winding channel of water on the sand" width="760" height="1013" loading="lazy" />
+      <div class="mantra-scene">
+        <img loading="lazy" class="mantra-scene-photo" src="/img-537703ffff.jpg" alt="Sunset over the tidal flats, the low sun glowing gold through thin clouds and reflecting in a winding channel of water on the sand" width="760" height="1013" loading="lazy" />
+        <div class="postit">
+          <p>Always believe in magic</p>
+        </div>
+      </div>
       <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
     </div>
   </section>
