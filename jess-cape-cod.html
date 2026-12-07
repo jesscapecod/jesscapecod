@@ -314,6 +314,15 @@
   .mantra blockquote p::before{content:"“ ";color:var(--coral)}
   .mantra blockquote p::after{content:" ”";color:var(--coral)}
   .mantra-wave{margin:18px auto 0;color:var(--teal-bright);font-size:1.1rem;letter-spacing:.35em;line-height:1}
+  /* Matted print look: the artwork is black on white, so it keeps a white
+     matte in both color schemes, like the Sunday whiteboard below. */
+  .mantra-img{
+    width:min(430px,88%);height:auto;margin:6px auto 0;
+    background:#fff;padding:16px 18px;
+    border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 18px 38px rgba(11,79,90,.16);
+    transform:rotate(-.6deg);
+  }
 
   /* This weekend — events */
   .weekend{background:linear-gradient(180deg, #fff6e9 0%, var(--paper) 95%)}
@@ -750,9 +759,7 @@
   <section class="mantra" aria-label="This week's mantra">
     <div class="wrap mantra-inner">
       <p class="kicker">This week&rsquo;s mantra</p>
-      <blockquote>
-        <p>The ocean keeps no schedule, and neither does healing.</p>
-      </blockquote>
+      <img loading="lazy" class="mantra-img" src="/img-806729900a.jpg" alt="Hand-lettered sign reading &ldquo;Always believe in magic&rdquo;" width="690" height="419" />
       <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
     </div>
   </section>
