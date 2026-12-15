@@ -203,8 +203,9 @@
   .top-tribute-quote cite{display:block;margin-top:8px;font-size:.92rem;font-style:normal;font-weight:600;color:var(--ink-soft)}
   .top-tribute a{display:inline-block;margin-top:6px;font-size:.95rem;font-weight:700;font-style:normal;color:var(--teal);text-underline-offset:4px;min-height:44px;line-height:44px}
   @media (prefers-color-scheme: dark){.top-tribute a{color:var(--sun-soft)}}
-  .music-embed{flex:1 1 320px;min-width:min(320px,100%);max-width:520px}
-  .music-embed iframe{display:block;width:100%;border:0;border-radius:12px}
+  .music-player-inner{position:relative}
+  .music-embed{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;clip:rect(0 0 0 0);clip-path:inset(50%)}
+  .music-embed iframe{display:block;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
   .menu-btn{
     display:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:999px;padding:10px 16px;font-weight:700;font:inherit;cursor:pointer;
@@ -801,8 +802,8 @@
       <span>Peter Gabriel &bull; In Your Eyes</span>
       <p class="music-tribute">This song is a tribute to Nina Riggs, author of The Bright Hour.</p>
     </div>
-    <div class="music-embed" id="musicEmbed" aria-live="polite">
-      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="music-embed" id="musicEmbed" aria-hidden="true">
+      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="1" height="1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
     </div>
   </div>
 </div>
