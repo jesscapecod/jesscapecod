@@ -192,6 +192,16 @@
   .music-player-copy{flex:1 1 220px;min-width:200px}
   .music-player-copy strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;line-height:1.25}
   .music-player-copy span{color:var(--ink-soft);font-size:.92rem}
+  .music-tribute{margin:6px 0 0;font-size:.88rem;line-height:1.45;color:var(--ink-soft);font-style:italic}
+  .top-tribute{background:var(--paper-2);border-bottom:1px solid var(--line);text-align:center;padding:38px 0 26px}
+  .top-tribute-scene{width:min(780px,100%);margin:8px auto 26px}
+  .top-tribute-photo{display:block;width:100%;height:auto;aspect-ratio:1400/933;object-fit:cover;border-radius:18px;box-shadow:0 18px 38px rgba(11,79,90,.28)}
+  .top-tribute p{margin:0;font-size:1.02rem;line-height:1.55;color:var(--ink);font-style:italic;font-weight:500}
+  .top-tribute-quote{margin:14px auto 4px;max-width:560px}
+  .top-tribute-quote p{font-size:1.18rem}
+  .top-tribute-quote cite{display:block;margin-top:8px;font-size:.92rem;font-style:normal;font-weight:600;color:var(--ink-soft)}
+  .top-tribute a{display:inline-block;margin-top:6px;font-size:.95rem;font-weight:700;font-style:normal;color:var(--teal);text-underline-offset:4px;min-height:44px;line-height:44px}
+  @media (prefers-color-scheme: dark){.top-tribute a{color:var(--sun-soft)}}
   .music-embed{flex:1 1 320px;min-width:min(320px,100%);max-width:520px}
   .music-embed iframe{display:block;width:100%;border:0;border-radius:12px}
   .menu-btn{
@@ -530,6 +540,17 @@
     box-shadow:0 10px 22px rgba(11,79,90,.22);border:3px solid #fff;
   }
   @media (prefers-color-scheme: dark){.now-reading-cover img{border-color:var(--paper-2)}}
+  .book-cover-text{
+    width:138px;aspect-ratio:294/482;border-radius:6px;
+    box-shadow:0 10px 22px rgba(11,79,90,.22);border:3px solid #fff;
+    background:linear-gradient(165deg,var(--teal-deep) 0%,var(--teal) 58%,var(--teal-bright) 100%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    text-align:center;padding:20px 14px 18px;
+  }
+  @media (prefers-color-scheme: dark){.book-cover-text{border-color:var(--paper-2)}}
+  .book-cover-kicker{font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sun-soft);line-height:1.5}
+  .book-cover-title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.45rem;line-height:1.05;letter-spacing:-.01em}
+  .book-cover-author{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .now-reading-label{
     display:inline-block;background:var(--sun);color:#231a00;font-weight:800;
     font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
@@ -749,7 +770,7 @@
       <span>Jess <em>Cape Cod</em></span>
     </a>
     <div class="nav-actions">
-      <button class="music-btn" id="musicBtn" type="button" aria-expanded="false" aria-controls="musicPlayer" aria-label="Play In Your Eyes by Peter Gabriel">
+      <button class="music-btn" id="musicBtn" type="button" aria-expanded="true" aria-controls="musicPlayer" aria-label="Pause In Your Eyes by Peter Gabriel">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.36V5.6c0-.83.5-1.57 1.27-1.88l9-3.6A2 2 0 0 1 20 2v11.5a3.5 3.5 0 1 1-2-3.16V6.24l-9 3.6v8.66z"/></svg>
         <span class="music-label">Play a song</span>
         <span class="music-state" id="musicState" aria-hidden="true"></span>
@@ -772,17 +793,33 @@
   </div>
 </header>
 
-<div class="music-player" id="musicPlayer" hidden>
+<div class="music-player" id="musicPlayer">
   <div class="wrap music-player-inner">
     <div class="music-player-copy">
       <strong>In Your Eyes</strong>
       <span>Peter Gabriel &bull; In Your Eyes</span>
+      <p class="music-tribute">This song is a tribute to Nina Riggs, author of The Bright Hour.</p>
     </div>
-    <div class="music-embed" id="musicEmbed" aria-live="polite"></div>
+    <div class="music-embed" id="musicEmbed" aria-live="polite">
+      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
   </div>
 </div>
 
 <main id="top">
+  <section class="top-tribute" aria-label="Tribute to Nina Riggs">
+    <div class="wrap">
+      <div class="top-tribute-scene">
+        <img loading="lazy" class="top-tribute-photo" src="/img-0a31a571b1.jpg" alt="The Bright Hour by Nina Riggs standing slightly and turning to the right, with a bright sunbeam and a colorful nebula that resembles a brain behind it" width="1400" height="933" />
+      </div>
+      <p>For Nina</p>
+      <blockquote class="top-tribute-quote">
+        <p>&ldquo;There is life this hour. Let us make good use of time.&rdquo;</p>
+        <cite>&mdash; Nina Riggs, <em>The Bright Hour</em></cite>
+      </blockquote>
+      <a href="https://fundrazr.com/NinaRiggsPoetryFoundation" target="_blank" rel="noopener">Donate to the Nina Riggs Poetry Foundation</a>
+    </div>
+  </section>
   <!-- HERO -->
   <section class="hero" style="padding:0">
     <div class="hero-media" aria-hidden="true">
@@ -1073,13 +1110,13 @@
       </div>
       <article class="now-reading">
         <div class="now-reading-cover">
-          <img loading="lazy" src="/img-f3f93ff9bb.jpg" alt="Cover of To Repair the World by Paul Farmer, with the title above a cracked globe and the words Paul Farmer Speaks to the Next Generation" width="294" height="482" loading="lazy" />
+          <img loading="lazy" src="/img-f3750b5c16.jpg" alt="The Bright Hour by Nina Riggs" width="600" height="900" />
         </div>
         <div>
           <span class="now-reading-label">Right now I'm reading</span>
-          <h3>To Repair the World</h3>
-          <p class="byline">by <span>Dr. Paul Farmer</span></p>
-          <p class="desc">Speeches and writings from the co-founder of Partners In Health, speaking to the next generation about health care, justice, and showing up for people. This is the one open on the table at home right now.</p>
+          <h3>The Bright Hour</h3>
+          <p class="byline">by <span>Nina Riggs</span></p>
+          <p class="desc">A memoir of living and dying, about love, family, and holding on to the bright moments in the time we have. This is the one open on the table at home right now.</p>
         </div>
       </article>
       <div class="swap-strip">
@@ -1237,76 +1274,90 @@
       });
     }
 
-    /* Music button — YouTube player loads and plays only after a tap, never on its own. */
+    /* Music — "In Your Eyes" starts on its own when the page loads.
+       Browsers block autoplay with sound, so the embed starts muted and
+       the sound turns on at the first tap, key press, or scroll anywhere
+       on the page — no button press needed. The header button remains as
+       a play/pause toggle.
+       The embed is youtube-nocookie with a strict referrer policy and a
+       matching origin parameter, which is what keeps in-app browsers
+       (Facebook, Instagram) from blocking it with YouTube Error 153.
+       The player is driven through its postMessage API (enablejsapi=1),
+       so the iframe element — and its referrer policy — is never
+       replaced by the YouTube API script. */
     var musicBtn = document.getElementById('musicBtn');
     var musicPlayer = document.getElementById('musicPlayer');
     var musicEmbed = document.getElementById('musicEmbed');
     var musicState = document.getElementById('musicState');
-    var ytPlayer = null;
-    var ytFallback = false;
-    var musicPlaying = false;
-    var musicLoaded = false;
+    var ytFrame = document.getElementById('ytFrame');
+    var ytReady = false;
+    var musicPlaying = true;
+    var musicLoaded = !!ytFrame;
     function setMusicState(){
       if(musicState) musicState.textContent = musicPlaying ? 'Playing' : (musicLoaded ? 'Paused' : '');
       if(musicBtn) musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause In Your Eyes by Peter Gabriel' : 'Play In Your Eyes by Peter Gabriel');
     }
-    function fallbackPlayer(){
-      if(ytFallback) return;
-      ytFallback = true;
-      musicEmbed.innerHTML = '<iframe title="YouTube player: In Your Eyes by Peter Gabriel" src="https://www.youtube-nocookie.com/embed/kU8OJAOMbPg?autoplay=1&rel=0&playsinline=1" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>';
-      musicLoaded = true;
-      musicPlaying = true;
-      setMusicState();
+    function ytCommand(func, args){
+      if(!ytFrame || !ytFrame.contentWindow) return;
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), 'https://www.youtube-nocookie.com');
     }
-    if(musicBtn && musicPlayer && musicEmbed){
-      musicBtn.addEventListener('click', function(){
-        var opening = musicPlayer.hidden;
-        if(!musicLoaded){
-          musicPlayer.hidden = false;
-          musicBtn.setAttribute('aria-expanded','true');
-          var embedEl = document.createElement('div');
-          embedEl.id = 'ytEmbedTarget';
-          musicEmbed.appendChild(embedEl);
-          var fallbackTimer = setTimeout(fallbackPlayer, 6000);
-          window.onYouTubeIframeAPIReady = function(){
-            clearTimeout(fallbackTimer);
-            if(ytFallback) return;
-            ytPlayer = new YT.Player(embedEl, {
-              width: '100%',
-              height: '292',
-              videoId: 'kU8OJAOMbPg',
-              playerVars: { rel: 0, playsinline: 1 },
-              events: {
-                onReady: function(e){
-                  musicLoaded = true;
-                  e.target.playVideo();
-                  musicPlaying = true;
-                  setMusicState();
-                },
-                onStateChange: function(e){
-                  if(e.data === YT.PlayerState.PLAYING){ musicPlaying = true; setMusicState(); }
-                  else if(e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED){ musicPlaying = false; setMusicState(); }
-                }
-              }
-            });
-          };
-          var apiScript = document.createElement('script');
-          apiScript.src = 'https://www.youtube.com/iframe_api';
-          apiScript.async = true;
-          apiScript.onerror = function(){ clearTimeout(fallbackTimer); fallbackPlayer(); };
-          document.body.appendChild(apiScript);
-          return;
+    function ytListen(){
+      if(!ytFrame || !ytFrame.contentWindow) return;
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytFrame', channel: 'widget' }), 'https://www.youtube-nocookie.com');
+    }
+    if(ytFrame){
+      ytFrame.src = 'https://www.youtube-nocookie.com/embed/kU8OJAOMbPg?autoplay=1&mute=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fjesscapecod.com';
+      var listenTries = 0;
+      var listenTimer = setInterval(function(){
+        listenTries++;
+        if(ytReady || listenTries > 40){ clearInterval(listenTimer); return; }
+        ytListen();
+      }, 500);
+      ytFrame.addEventListener('load', ytListen);
+      window.addEventListener('message', function(e){
+        if(e.origin !== 'https://www.youtube-nocookie.com' && e.origin !== 'https://www.youtube.com') return;
+        var data = null;
+        try{ data = JSON.parse(e.data); }catch(err){ return; }
+        if(!data) return;
+        if(data.event === 'onReady'){
+          ytReady = true;
+          ytCommand('mute');
+          ytCommand('playVideo');
+        } else if(data.event === 'infoDelivery' && data.info){
+          if(data.info.muted === false) removeUnmuteListeners();
+          if(typeof data.info.playerState === 'number'){
+            if(data.info.playerState === 1){ musicPlaying = true; setMusicState(); }
+            else if(data.info.playerState === 2 || data.info.playerState === 0){ musicPlaying = false; setMusicState(); }
+          }
         }
-        if(ytPlayer && ytPlayer.getPlayerState){
-          if(ytPlayer.getPlayerState() === YT.PlayerState.PLAYING){ ytPlayer.pauseVideo(); }
-          else { ytPlayer.playVideo(); }
-          return;
-        }
-        /* Fallback iframe mode: the button just shows/hides YouTube's own player. */
-        musicPlayer.hidden = !opening;
-        musicBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
       });
     }
+    /* First interaction anywhere on the page turns the sound on. The
+       listeners stay in place until the player confirms it is unmuted,
+       so an early scroll before the player is ready is not lost. */
+    var unmuteEvents = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    var gestureOpts = { capture: true, passive: true };
+    function tryUnmute(){
+      ytCommand('unMute');
+      ytCommand('setVolume', [100]);
+      ytCommand('playVideo');
+    }
+    function removeUnmuteListeners(){
+      for(var ui = 0; ui < unmuteEvents.length; ui++){
+        window.removeEventListener(unmuteEvents[ui], tryUnmute, gestureOpts);
+      }
+    }
+    for(var gi = 0; gi < unmuteEvents.length; gi++){
+      window.addEventListener(unmuteEvents[gi], tryUnmute, gestureOpts);
+    }
+    if(musicBtn){
+      musicBtn.addEventListener('click', function(){
+        if(musicPlaying){ ytCommand('pauseVideo'); musicPlaying = false; }
+        else { tryUnmute(); musicPlaying = true; }
+        setMusicState();
+      });
+    }
+    setMusicState();
 
     var topicLinks = document.querySelectorAll('[data-note-topic]');
     for(var ti = 0; ti < topicLinks.length; ti++){
