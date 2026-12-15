@@ -749,7 +749,7 @@
       <span>Jess <em>Cape Cod</em></span>
     </a>
     <div class="nav-actions">
-      <button class="music-btn" id="musicBtn" type="button" aria-expanded="false" aria-controls="musicPlayer" aria-label="Play Somewhere Over the Rainbow by Israel Kamakawiwo'ole">
+      <button class="music-btn" id="musicBtn" type="button" aria-expanded="false" aria-controls="musicPlayer" aria-label="Play In Your Eyes by Peter Gabriel">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.36V5.6c0-.83.5-1.57 1.27-1.88l9-3.6A2 2 0 0 1 20 2v11.5a3.5 3.5 0 1 1-2-3.16V6.24l-9 3.6v8.66z"/></svg>
         <span class="music-label">Play a song</span>
         <span class="music-state" id="musicState" aria-hidden="true"></span>
@@ -775,8 +775,8 @@
 <div class="music-player" id="musicPlayer" hidden>
   <div class="wrap music-player-inner">
     <div class="music-player-copy">
-      <strong>Somewhere Over the Rainbow</strong>
-      <span>Israel Kamakawiwo&#8217;ole &bull; Somewhere Over the Rainbow / What a Wonderful World</span>
+      <strong>In Your Eyes</strong>
+      <span>Peter Gabriel &bull; In Your Eyes</span>
     </div>
     <div class="music-embed" id="musicEmbed" aria-live="polite"></div>
   </div>
@@ -1237,24 +1237,25 @@
       });
     }
 
-    /* Music button — Spotify player loads and plays only after a tap, never on its own. */
+    /* Music button — YouTube player loads and plays only after a tap, never on its own. */
     var musicBtn = document.getElementById('musicBtn');
     var musicPlayer = document.getElementById('musicPlayer');
     var musicEmbed = document.getElementById('musicEmbed');
     var musicState = document.getElementById('musicState');
-    var spotifyController = null;
-    var spotifyFallback = false;
+    var ytPlayer = null;
+    var ytFallback = false;
     var musicPlaying = false;
     var musicLoaded = false;
     function setMusicState(){
       if(musicState) musicState.textContent = musicPlaying ? 'Playing' : (musicLoaded ? 'Paused' : '');
-      if(musicBtn) musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause Somewhere Over the Rainbow by Israel Kamakawiwo\u2019ole' : 'Play Somewhere Over the Rainbow by Israel Kamakawiwo\u2019ole');
+      if(musicBtn) musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause In Your Eyes by Peter Gabriel' : 'Play In Your Eyes by Peter Gabriel');
     }
     function fallbackPlayer(){
-      if(spotifyFallback) return;
-      spotifyFallback = true;
-      musicEmbed.innerHTML = '<iframe title="Spotify player: Somewhere Over the Rainbow / What a Wonderful World by Israel Kamakawiwo\u2019ole" src="https://open.spotify.com/embed/track/25U7raB3ZSszayTYClh4hF?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+      if(ytFallback) return;
+      ytFallback = true;
+      musicEmbed.innerHTML = '<iframe title="YouTube player: In Your Eyes by Peter Gabriel" src="https://www.youtube-nocookie.com/embed/kU8OJAOMbPg?autoplay=1&rel=0&playsinline=1" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" loading="lazy"></iframe>';
       musicLoaded = true;
+      musicPlaying = true;
       setMusicState();
     }
     if(musicBtn && musicPlayer && musicEmbed){
@@ -1264,39 +1265,44 @@
           musicPlayer.hidden = false;
           musicBtn.setAttribute('aria-expanded','true');
           var embedEl = document.createElement('div');
+          embedEl.id = 'ytEmbedTarget';
           musicEmbed.appendChild(embedEl);
-          var fallbackTimer = setTimeout(fallbackPlayer, 5000);
-          window.onSpotifyIframeApiReady = function(IFrameAPI){
+          var fallbackTimer = setTimeout(fallbackPlayer, 6000);
+          window.onYouTubeIframeAPIReady = function(){
             clearTimeout(fallbackTimer);
-            if(spotifyFallback) return;
-            IFrameAPI.createController(embedEl, {
+            if(ytFallback) return;
+            ytPlayer = new YT.Player(embedEl, {
               width: '100%',
-              height: '152',
-              uri: 'spotify:track:25U7raB3ZSszayTYClh4hF'
-            }, function(controller){
-              spotifyController = controller;
-              musicLoaded = true;
-              controller.addListener('playback_update', function(e){
-                musicPlaying = !!(e && e.data && !e.data.isPaused);
-                setMusicState();
-              });
-              controller.play();
-              musicPlaying = true;
-              setMusicState();
+              height: '292',
+              videoId: 'kU8OJAOMbPg',
+              playerVars: { rel: 0, playsinline: 1 },
+              events: {
+                onReady: function(e){
+                  musicLoaded = true;
+                  e.target.playVideo();
+                  musicPlaying = true;
+                  setMusicState();
+                },
+                onStateChange: function(e){
+                  if(e.data === YT.PlayerState.PLAYING){ musicPlaying = true; setMusicState(); }
+                  else if(e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED){ musicPlaying = false; setMusicState(); }
+                }
+              }
             });
           };
           var apiScript = document.createElement('script');
-          apiScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
+          apiScript.src = 'https://www.youtube.com/iframe_api';
           apiScript.async = true;
           apiScript.onerror = function(){ clearTimeout(fallbackTimer); fallbackPlayer(); };
           document.body.appendChild(apiScript);
           return;
         }
-        if(spotifyController){
-          spotifyController.togglePlay();
+        if(ytPlayer && ytPlayer.getPlayerState){
+          if(ytPlayer.getPlayerState() === YT.PlayerState.PLAYING){ ytPlayer.pauseVideo(); }
+          else { ytPlayer.playVideo(); }
           return;
         }
-        /* Fallback iframe mode: the button just shows/hides Spotify's own player. */
+        /* Fallback iframe mode: the button just shows/hides YouTube's own player. */
         musicPlayer.hidden = !opening;
         musicBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
       });
