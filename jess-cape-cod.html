@@ -801,7 +801,7 @@
       <p class="music-tribute">This song is a tribute to Nina Riggs, author of The Bright Hour.</p>
     </div>
     <div class="music-embed" id="musicEmbed" aria-live="polite">
-      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="100%" height="292" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="unsafe-url"></iframe>
     </div>
   </div>
 </div>
@@ -1279,9 +1279,9 @@
        the sound turns on at the first tap, key press, or scroll anywhere
        on the page — no button press needed. The header button remains as
        a play/pause toggle.
-       The embed is youtube-nocookie with a strict referrer policy and a
-       matching origin parameter, which is what keeps in-app browsers
-       (Facebook, Instagram) from blocking it with YouTube Error 153.
+       The embed uses the standard youtube.com domain with no origin
+       parameter and referrerpolicy="unsafe-url" — an origin mismatch
+       in Facebook's in-app browser was triggering YouTube Error 153.
        The player is driven through its postMessage API (enablejsapi=1),
        so the iframe element — and its referrer policy — is never
        replaced by the YouTube API script. */
@@ -1299,14 +1299,14 @@
     }
     function ytCommand(func, args){
       if(!ytFrame || !ytFrame.contentWindow) return;
-      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), 'https://www.youtube-nocookie.com');
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), 'https://www.youtube.com');
     }
     function ytListen(){
       if(!ytFrame || !ytFrame.contentWindow) return;
-      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytFrame', channel: 'widget' }), 'https://www.youtube-nocookie.com');
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytFrame', channel: 'widget' }), 'https://www.youtube.com');
     }
     if(ytFrame){
-      ytFrame.src = 'https://www.youtube-nocookie.com/embed/kU8OJAOMbPg?autoplay=1&mute=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fjesscapecod.com';
+      ytFrame.src = 'https://www.youtube.com/embed/kU8OJAOMbPg?autoplay=1&mute=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1';
       var listenTries = 0;
       var listenTimer = setInterval(function(){
         listenTries++;
@@ -1315,7 +1315,7 @@
       }, 500);
       ytFrame.addEventListener('load', ytListen);
       window.addEventListener('message', function(e){
-        if(e.origin !== 'https://www.youtube-nocookie.com' && e.origin !== 'https://www.youtube.com') return;
+        if(e.origin !== 'https://www.youtube.com') return;
         var data = null;
         try{ data = JSON.parse(e.data); }catch(err){ return; }
         if(!data) return;
