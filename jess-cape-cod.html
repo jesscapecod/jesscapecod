@@ -761,6 +761,40 @@
   .foot strong{color:#fff;font-family:"Bricolage Grotesque",sans-serif}
   .foot a{color:#fff;font-weight:600;text-underline-offset:3px}
   .foot small{opacity:.85}
+
+  /* Delicate icicle lights — small warm-white and red, trickling down */
+  .icicle-host{position:relative;height:0;z-index:40;pointer-events:none}
+  .icicle{position:absolute;top:0;left:0;right:0;height:220px;overflow:hidden;pointer-events:none}
+  .icicle .drop{position:absolute;top:0;width:1px;background:linear-gradient(180deg,rgba(90,110,115,.45),rgba(90,110,115,.18))}
+  .icicle .dot{position:absolute;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;animation:glow 3.4s ease-in-out infinite}
+  .icicle .dot.w{background:#fffdf1;box-shadow:0 0 7px 2px rgba(255,196,86,.85),0 0 0 1px rgba(205,155,60,.30)}
+  .icicle .dot.r{background:#e23a2e;box-shadow:0 0 7px 2px rgba(226,58,46,.55)}
+  @keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+  .hero .icicle{z-index:2;height:220px}
+  .hero .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14))}
+  @media(max-width:640px){.icicle{height:118px}}
+
+  /* Love Actually mantra */
+  .love-mantra{max-width:720px;margin:6px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:38px 40px 32px;box-shadow:0 16px 36px rgba(11,79,90,.10);position:relative;overflow:hidden}
+  .love-mantra .icicle{height:64px}
+  .love-mantra blockquote{margin:18px 0 0}
+  .love-mantra blockquote p{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.75;font-weight:400;letter-spacing:0;color:var(--ink)}
+  .love-mantra blockquote p::before,.love-mantra blockquote p::after{content:""}
+  .love-mantra blockquote p .last{font-weight:700;color:var(--teal-deep)}
+  @media(prefers-color-scheme:dark){.love-mantra blockquote p .last{color:var(--sun-soft)}}
+  .love-mantra cite{display:block;margin-top:22px;text-align:right;font-style:italic;font-family:Georgia,serif;font-size:1rem;color:var(--coral-deep)}
+  @media(prefers-color-scheme:dark){.love-mantra cite{color:var(--sun-soft)}}
+  @media(max-width:640px){.love-mantra{padding:30px 24px 26px}}
+
+  /* Christmas board */
+  .merry{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f3a30,#155040);border-radius:8px;text-align:center;padding:58px 16px 26px;margin-bottom:26px}
+  .merry .icicle{height:92px}
+  .merry .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12))}
+  .merry h3{font-family:"Caveat",cursive;font-size:clamp(2.6rem,7vw,3.8rem);line-height:1;margin:0;color:#fffdf1;font-weight:700;text-shadow:0 0 18px rgba(255,220,150,.55)}
+  .merry p{margin:6px 0 0;color:#d8efe6;font-size:1.25rem;font-weight:600}
+  .board-day{font-family:"Permanent Marker",cursive;font-weight:400;color:#c22f1d;font-size:1.25rem;margin:26px 0 6px;transform:rotate(-.4deg)}
+  .board-day:first-of-type{margin-top:4px}
+  .pick-match small{display:block;font-size:1.08rem;color:#5a6a86;font-weight:600}
 </style>
 </head>
 <body>
@@ -794,6 +828,7 @@
     </nav>
   </div>
 </header>
+<div class="icicle-host" aria-hidden="true"><div class="icicle" data-icicle="mix"></div></div>
 
 <div class="music-player" id="musicPlayer">
   <div class="wrap music-player-inner">
@@ -827,7 +862,8 @@
     <div class="hero-media" aria-hidden="true">
       <img loading="lazy" src="/img-8e31a9088d.jpg" alt="" />
     </div>
-    <div class="lights " aria-hidden="true"><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:0s"><circle cx="75" cy="43" r="15" fill="#ff5a3c" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff5a3c"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-.6s"><circle cx="75" cy="43" r="15" fill="#ffc233" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ffc233"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.2s"><circle cx="75" cy="43" r="15" fill="#2bb3a3" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#2bb3a3"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.8s"><circle cx="75" cy="43" r="15" fill="#ff8a3d" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff8a3d"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-2.4s"><circle cx="75" cy="43" r="15" fill="#58b368" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#58b368"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:0s"><circle cx="75" cy="43" r="15" fill="#ff5a3c" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff5a3c"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-.6s"><circle cx="75" cy="43" r="15" fill="#ffc233" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ffc233"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.2s"><circle cx="75" cy="43" r="15" fill="#2bb3a3" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#2bb3a3"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.8s"><circle cx="75" cy="43" r="15" fill="#ff8a3d" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff8a3d"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-2.4s"><circle cx="75" cy="43" r="15" fill="#58b368" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#58b368"/></g></svg></div>
+    
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <span class="hero-badge">Orleans &bull; Cape Cod &bull; Massachusetts</span>
       <h1>Jess.<br><span class="pop">Cape Cod</span> is home.</h1>
@@ -854,13 +890,14 @@
 
   <!-- THIS WEEK'S MANTRA -->
   <section class="mantra" aria-label="This week's mantra">
-    <div class="wrap mantra-inner">
+    <div class="wrap mantra-inner" style="max-width:780px">
       <p class="kicker">This week&rsquo;s mantra</p>
-      <div class="mantra-scene">
-        <img loading="lazy" class="mantra-scene-photo" src="/img-537703ffff.jpg" alt="Sunset over the tidal flats, the low sun glowing gold through thin clouds and reflecting in a winding channel of water on the sand" width="760" height="1013" loading="lazy" />
-        <div class="postit">
-          <img loading="lazy" class="postit-lettering" src="/img-33779b11a9.jpg" alt="Always believe in magic" width="690" height="252" />
-        </div>
+      <div class="love-mantra">
+        <div class="icicle" data-icicle="mix" data-short="1" aria-hidden="true"></div>
+        <blockquote>
+          <p>&ldquo;Whenever I get gloomy with the state of the world, I think about the arrivals gate at Heathrow Airport. General opinion&rsquo;s starting to make out that we live in a world of hatred and greed, but I don&rsquo;t see that. It seems to me that love is everywhere. Often, it&rsquo;s not particularly dignified or newsworthy, but it&rsquo;s always there - fathers and sons, mothers and daughters, husbands and wives, boyfriends, girlfriends, old friends. When the planes hit the Twin Towers, as far as I know, none of the phone calls from the people on board were messages of hate or revenge - they were all messages of love. <span class="last">If you look for it, I&rsquo;ve got a sneaky feeling you&rsquo;ll find that love actually is all around.</span>&rdquo;</p>
+          <cite>&mdash; <em>Love Actually</em></cite>
+        </blockquote>
       </div>
       <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
     </div>
@@ -869,26 +906,24 @@
   <!-- THIS WEEKEND -->
   <section class="weekend" id="weekend">
     <div class="wrap">
-      <div class="lights center" aria-hidden="true"><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:0s"><circle cx="75" cy="43" r="15" fill="#ff5a3c" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff5a3c"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-.6s"><circle cx="75" cy="43" r="15" fill="#ffc233" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ffc233"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.2s"><circle cx="75" cy="43" r="15" fill="#2bb3a3" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#2bb3a3"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-1.8s"><circle cx="75" cy="43" r="15" fill="#ff8a3d" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff8a3d"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:-2.4s"><circle cx="75" cy="43" r="15" fill="#58b368" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#58b368"/></g></svg><svg class="swag" viewBox="0 0 150 56" aria-hidden="true"><path d="M0 4 Q75 46 150 4" fill="none" stroke="rgba(15,35,40,.5)" stroke-width="2"/><line x1="75" y1="25" x2="75" y2="31" stroke="rgba(15,35,40,.5)" stroke-width="2"/><g class="bulb" style="animation-delay:0s"><circle cx="75" cy="43" r="15" fill="#ff5a3c" opacity=".16"/><ellipse cx="75" cy="43" rx="7" ry="9" fill="#ff5a3c"/></g></svg></div>
+      
       <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
         <p class="kicker">This weekend in Orleans</p>
-        <h2>Two holiday happenings</h2>
-        <p>This coming weekend, December 19&ndash;20, downtown Orleans has two easy reasons to get out, say hello to neighbors, and breathe in some cold salt air.</p>
+        <h2>After Christmas, out in Orleans</h2>
+        <p>Saturday and Sunday, December 26&ndash;27. Two easy reasons to get out, say hello to neighbors, and breathe in some cold salt air.</p>
       </div>
       <div class="event-grid">
         <article class="event-card">
-          <span class="event-date">Saturday &bull; Dec 19</span>
-          <h3>Dear Evan Hansen</h3>
-          <p class="event-meta">7:00 PM <span>&bull;</span> Academy Playhouse, 120 Main Street, Orleans <span>&bull;</span> Tickets required</p>
-          <p class="desc">It&rsquo;s the closing weekend of the Tony-winning musical at the Academy Playhouse in Orleans — a story about loneliness, connection, and finding your people.</p>
-          <a class="btn btn-teal" href="https://whatsupcape.com/event/dear-evan-hansen-6/" target="_blank" rel="noopener">Event details &rarr;</a>
+          <span class="event-date">Saturday &bull; Dec 26</span>
+          <h3>Nauset Model Railroad Club Holiday Open House</h3>
+          <p class="event-meta">1:00&ndash;4:00 PM <span>&bull;</span> Orleans</p>
+          <p class="desc">The holiday open house at the Nauset Model Railroad Club in Orleans. A sweet, easy afternoon the day after Christmas.</p>
         </article>
         <article class="event-card sat">
-          <span class="event-date">Sunday &bull; Dec 20</span>
-          <h3>A Baroque Nativity with Gaudete Baroque Ensemble</h3>
-          <p class="event-meta">3:30 PM <span>&bull;</span> Church of the Transfiguration, 5 Bay View Drive, Orleans</p>
-          <p class="desc">A candle-lit concert of Baroque Christmas music, including Corelli&rsquo;s Christmas Concerto, Bach, and Handel, in a beautiful Orleans church.</p>
-          <a class="btn btn-teal" href="https://artsempoweringlife.org/a-baroque-christmas-with-gaudete-baroque-ensemble-3/" target="_blank" rel="noopener">Concert details &rarr;</a>
+          <span class="event-date">Sunday &bull; Dec 27</span>
+          <h3>Mortal Thoughts &mdash; World Premiere</h3>
+          <p class="event-meta">7:00 PM <span>&bull;</span> Academy Playhouse, 120 Main Street, Orleans <span>&bull;</span> Tickets $20</p>
+          <p class="desc">The world premiere of Mortal Thoughts at the Academy Playhouse in Orleans. Sunday night at the theatre, right on Main Street.</p>
         </article>
       </div>
     </div>
@@ -898,37 +933,36 @@
   <section class="sunday" id="sunday">
     <div class="wrap">
      <div class="board">
+      <div class="merry">
+        <div class="icicle" data-icicle="white" aria-hidden="true"></div>
+        <h3>Merry Christmas</h3>
+        <p>with love from Cape Cod &#10022;</p>
+      </div>
       <div class="section-head">
-        <p class="kicker">This week &bull; December 20</p>
-        <h2>Sunday football picks</h2>
+        <p class="kicker">Christmas Day &amp; Sunday &bull; December 25 &amp; 27</p>
+        <h2>Football picks</h2>
         <p>Who do you think is going to win? Tap a team and your pick lands in the note form below, ready to send.</p>
       </div>
+      <p class="board-day">Christmas Day &bull; Friday, December 25</p>
+      <div class="pick-list">
+        <div class="pick-row"><span class="pick-time">1:00 PM</span><span class="pick-match">Green Bay Packers at Chicago Bears<small>1:00 PM ET &bull; Netflix &bull; Soldier Field</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Green Bay Packers to beat the Chicago Bears">Packers</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Chicago Bears to beat the Green Bay Packers">Bears</a></span></div>
+        <div class="pick-row"><span class="pick-time">4:30 PM</span><span class="pick-match">Buffalo Bills at Denver Broncos<small>4:30 PM ET &bull; Netflix &bull; Empower Field at Mile High</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Buffalo Bills to beat the Denver Broncos">Bills</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Denver Broncos to beat the Buffalo Bills">Broncos</a></span></div>
+        <div class="pick-row"><span class="pick-time">8:15 PM</span><span class="pick-match">Los Angeles Rams at Seattle Seahawks<small>8:15 PM ET &bull; FOX &bull; Lumen Field</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Los Angeles Rams to beat the Seattle Seahawks">Rams</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Seattle Seahawks to beat the Los Angeles Rams">Seahawks</a></span></div>
+      </div>
+      <p class="board-day">Sunday, December 27</p>
       <article class="pick-featured">
-        <span class="pick-tag">🌟🏈 Monday Night Lights 🏈🌟</span>
-        <h3>New England Patriots at Kansas City Chiefs</h3>
-        <p style="font-size:1.3rem;font-weight:700;margin:0 0 14px">Mon, Dec 21 &bull; 8:15 PM ET &bull; GEHA Field at Arrowhead Stadium &bull; ESPN/ABC</p>
+        <span class="pick-tag">🏈 Jess&rsquo;s game 🏈</span>
+        <h3>New England Patriots at New York Jets</h3>
+        <p style="font-size:1.3rem;font-weight:700;margin:0 0 14px">Sun, Dec 27 &bull; 1:00 PM ET &bull; CBS &bull; MetLife Stadium</p>
         <div class="pick-btns">
-          <a class="pick-btn jess-pick" href="#note" data-note-topic="My Sunday pick" data-note-pick="New England Patriots to beat the Kansas City Chiefs">New England Patriots &#10022; — Jess&rsquo;s pick</a>
-          <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Kansas City Chiefs to beat the New England Patriots">Kansas City Chiefs</a>
+          <a class="pick-btn jess-pick" href="#note" data-note-topic="My Sunday pick" data-note-pick="New England Patriots to beat the New York Jets">New England Patriots &#10022; — Jess&rsquo;s pick</a>
+          <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="New York Jets to beat the New England Patriots">New York Jets</a>
         </div>
       </article>
       <div class="pick-list">
-        <div class="pick-row">
-          <span class="pick-time">1:00 PM</span>
-          <span class="pick-match"><span style="color:#c22f1d">Wild Card:</span> Baltimore Ravens at Pittsburgh Steelers &bull; Acrisure Stadium &bull; CBS</span>
-          <span class="pick-btns">
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Baltimore Ravens to beat the Pittsburgh Steelers">Ravens</a>
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Pittsburgh Steelers to beat the Baltimore Ravens">Steelers</a>
-          </span>
-        </div>
-        <div class="pick-row">
-          <span class="pick-time">8:20 PM</span>
-          <span class="pick-match">Detroit Lions at Minnesota Vikings &bull; U.S. Bank Stadium &bull; NBC (Sunday Night Football)</span>
-          <span class="pick-btns">
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Detroit Lions to beat the Minnesota Vikings">Lions</a>
-            <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Minnesota Vikings to beat the Detroit Lions">Vikings</a>
-          </span>
-        </div>
+        <div class="pick-row"><span class="pick-time">1:00 PM</span><span class="pick-match"><span style="color:#c22f1d">Wild Card: </span>Cleveland Browns at Baltimore Ravens<small>1:00 PM ET &bull; CBS &bull; M&amp;T Bank Stadium</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Cleveland Browns to beat the Baltimore Ravens">Browns</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Baltimore Ravens to beat the Cleveland Browns">Ravens</a></span></div>
+        <div class="pick-row"><span class="pick-time">4:25 PM</span><span class="pick-match">San Francisco 49ers at Kansas City Chiefs<small>4:25 PM ET &bull; CBS &bull; Arrowhead</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="San Francisco 49ers to beat the Kansas City Chiefs">49ers</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Kansas City Chiefs to beat the San Francisco 49ers">Chiefs</a></span></div>
+        <div class="pick-row"><span class="pick-time">8:20 PM</span><span class="pick-match">Jacksonville Jaguars at Dallas Cowboys<small>8:20 PM ET &bull; NBC &bull; AT&amp;T Stadium</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Jacksonville Jaguars to beat the Dallas Cowboys">Jaguars</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Dallas Cowboys to beat the Jacksonville Jaguars">Cowboys</a></span></div>
       </div>
      </div>
     </div>
@@ -1455,6 +1489,38 @@
         }
       });
     }
+
+    /* Delicate icicle lights: small warm-white (and a few red) dots on
+       fine drops of different lengths. Decorative only. */
+    function buildLights(){
+      var hosts=document.querySelectorAll('[data-icicle]');
+      for(var h=0;h<hosts.length;h++){
+        var el=hosts[h], mode=el.getAttribute('data-icicle'), short=el.getAttribute('data-short');
+        el.innerHTML='';
+        var w=el.clientWidth||window.innerWidth, gap=36, n=Math.max(4,Math.floor(w/gap));
+        var seed=7+h*13;
+        function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+        for(var i=0;i<=n;i++){
+          var len=short?22+rnd()*34:(i%3===0?150+rnd()*62:i%3===1?92+rnd()*46:52+rnd()*36);
+          if(window.innerWidth<=640&&!short)len*=0.78;
+          var d=document.createElement('span');d.className='drop';
+          d.style.left=(14+i*(w-28)/n)+'px';d.style.height=len+'px';
+          var dots=Math.max(2,Math.round(len/22));
+          for(var j=0;j<dots;j++){
+            var dot=document.createElement('span');
+            var red=mode==='mix'&&((i+j*2)%5===3);
+            dot.className='dot '+(red?'r':'w');
+            dot.style.top=(8+j*(len-12)/Math.max(1,dots-1||1))+'px';
+            if(j===dots-1)dot.style.top=(len-4)+'px';
+            dot.style.animationDelay=(-rnd()*3.4)+'s';
+            d.appendChild(dot);
+          }
+          el.appendChild(d);
+        }
+      }
+    }
+    buildLights();
+    var lightTimer;window.addEventListener('resize',function(){clearTimeout(lightTimer);lightTimer=setTimeout(buildLights,180);});
   })();
 </script>
 </body>
