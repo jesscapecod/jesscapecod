@@ -981,7 +981,7 @@
 
   /* The strings themselves: full height, fine wire, small soft bulbs */
   .icicle,.lit>.icicle,.hero .icicle,.merry .icicle{top:0;bottom:0;height:auto}
-  .hero .icicle{z-index:1;opacity:.6}
+  .hero .icicle{z-index:1;opacity:.72}
   .hero-inner{position:relative;z-index:2}
   .music-player-inner{z-index:1}
   .merry h3,.merry p{position:relative;z-index:1}
@@ -989,24 +989,29 @@
   .merry .icicle .drop,.love-mantra .icicle .drop,.giving .icicle .drop{
     background:linear-gradient(180deg,rgba(255,238,205,.13),rgba(255,238,205,.08));
   }
-  .icicle .dot{width:4.5px;height:4.5px;margin-left:-2.25px;will-change:auto}
-  .icicle .dot::after{inset:-7px}
+  /* Just a little brighter, still soft: a slightly fuller bulb and a
+     warmer, wider halo, with the dimmest moment of the twinkle lifted
+     so the strings never fade away. Spacing and wires are unchanged,
+     the bulbs stay behind the words, and Nina's solid card above still
+     has no lights on it at all. */
+  .icicle .dot{width:5.5px;height:5.5px;margin-left:-2.75px;will-change:auto}
+  .icicle .dot::after{inset:-9px}
   .icicle .dot.w{
     background:#fffef8;
-    box-shadow:0 0 7px 1.5px rgba(255,228,178,.78),0 0 19px rgba(255,214,150,.24);
+    box-shadow:0 0 8px 2px rgba(255,230,182,.95),0 0 24px rgba(255,214,150,.36);
   }
-  .icicle .dot.w::after{background:radial-gradient(circle,rgba(255,242,216,.75) 0%,rgba(255,222,168,.22) 48%,rgba(255,222,168,0) 74%)}
+  .icicle .dot.w::after{background:radial-gradient(circle,rgba(255,242,216,.9) 0%,rgba(255,222,168,.32) 48%,rgba(255,222,168,0) 74%)}
   .icicle .dot.r{
-    background:#f58a76;
-    box-shadow:0 0 7px 1.5px rgba(232,106,90,.48),0 0 18px rgba(214,80,68,.20);
+    background:#ff9d86;
+    box-shadow:0 0 8px 2px rgba(238,118,100,.62),0 0 22px rgba(214,80,68,.28);
   }
-  .icicle .dot.r::after{background:radial-gradient(circle,rgba(248,178,162,.5) 0%,rgba(232,106,90,.16) 48%,rgba(232,106,90,0) 74%)}
+  .icicle .dot.r::after{background:radial-gradient(circle,rgba(250,188,172,.62) 0%,rgba(232,106,90,.22) 48%,rgba(232,106,90,0) 74%)}
   /* A slow, soft twinkle, easy on the eyes: the bulbs breathe, they
      never flash, and each one keeps its own time. */
-  @keyframes glow{0%,100%{opacity:.76}35%{opacity:1}70%{opacity:.86}}
-  @keyframes glow2{0%,100%{opacity:1}45%{opacity:.74}80%{opacity:.92}}
-  @keyframes halo{0%,100%{opacity:.35}35%{opacity:.9}70%{opacity:.55}}
-  @keyframes halo2{0%,100%{opacity:.9}45%{opacity:.3}80%{opacity:.7}}
+  @keyframes glow{0%,100%{opacity:.86}35%{opacity:1}70%{opacity:.93}}
+  @keyframes glow2{0%,100%{opacity:1}45%{opacity:.84}80%{opacity:.96}}
+  @keyframes halo{0%,100%{opacity:.5}35%{opacity:1}70%{opacity:.7}}
+  @keyframes halo2{0%,100%{opacity:1}45%{opacity:.45}80%{opacity:.82}}
   /* Clean surfaces stay clean: no evening shadow on the whiteboard,
      and photo frames are solid while their pictures arrive. */
   .board .section-head{text-shadow:none}
