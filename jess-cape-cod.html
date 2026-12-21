@@ -100,8 +100,11 @@
     --teal-bright:#14919e;
     --coral:#ff6542;
     --coral-deep:#e8482a;
-    --sun:#ffc233;
-    --sun-soft:#ffd166;
+    /* This week only: the yellow accent is the color of the lights,
+       bright warm white (bulb core #fffdf1, halo #ffe6b9).
+       Usual yellow: --sun:#ffc233; --sun-soft:#ffd166; */
+    --sun:#fffdf1;
+    --sun-soft:#fff6df;
     --paper:#fffdf6;
     --paper-2:#eefaf6;
     --ink:#10222b;
@@ -156,9 +159,13 @@
     text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;
   }
   .brand-dot{
-    width:36px;height:36px;border-radius:10px;flex:0 0 36px;
-    display:block;object-fit:cover;
-    box-shadow:0 0 0 4px color-mix(in srgb, var(--teal) 16%, transparent);
+    width:86px;height:47px;border-radius:10px;flex:0 0 86px;
+    display:block;
+    box-shadow:0 0 0 3px color-mix(in srgb, var(--teal) 16%, transparent);
+  }
+  @media (max-width:480px){
+    .brand{gap:8px;font-size:1.08rem}
+    .brand-dot{width:72px;height:40px;flex-basis:72px}
   }
   .brand span em{font-style:normal;color:var(--coral)}
   .nav-links{display:flex;align-items:center;gap:6px}
@@ -455,7 +462,7 @@
   .card p{margin:0;color:#3d5561;font-size:.98rem;line-height:1.55}
   @media (prefers-color-scheme: dark){.card p{color:var(--ink-soft)}}
   .card .tag{
-    display:inline-block;background:#fff1d6;color:#7a5200;font-weight:800;font-size:.72rem;
+    display:inline-block;background:#fffdf1;color:#10222b;box-shadow:inset 0 0 0 1px rgba(214,170,95,.65),0 0 10px rgba(255,230,185,.85);font-weight:800;font-size:.72rem;
     letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:12px;
   }
   .card-wide{grid-column:1/-1}
@@ -664,7 +671,7 @@
   .pick-featured .pick-btn{color:#c22f1d}
   .pick-featured .pick-btn:hover{background:rgba(194,47,29,.09)}
   .pick-featured .pick-btn.jess-pick{
-    background:linear-gradient(180deg, rgba(255,209,63,0) 55%, rgba(255,209,63,.55) 55%, rgba(255,209,63,.55) 92%, rgba(255,209,63,0) 92%);
+    background:linear-gradient(180deg, rgba(255,226,172,0) 55%, rgba(255,226,172,.95) 55%, rgba(255,226,172,.95) 92%, rgba(255,226,172,0) 92%);
   }
 
   /* Leave a note — Cape Cod postcard */
@@ -719,7 +726,7 @@
     background-image:repeating-linear-gradient(transparent,transparent 30px,color-mix(in srgb, var(--teal) 10%, transparent) 31px);
   }
   .field input:focus,.field textarea:focus,.field select:focus{
-    outline:3px solid color-mix(in srgb, var(--sun) 65%, transparent);outline-offset:1px;border-color:var(--teal-bright);
+    outline:3px solid color-mix(in srgb, var(--teal-bright) 65%, transparent);outline-offset:1px;border-color:var(--teal-bright);
   }
   .address-lines{font-size:.98rem;line-height:1.5;color:var(--ink-soft);margin:2px 0 18px}
   .address-lines strong{color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
@@ -766,35 +773,246 @@
   .icicle-host{position:relative;height:0;z-index:40;pointer-events:none}
   .icicle{position:absolute;top:0;left:0;right:0;height:220px;overflow:hidden;pointer-events:none}
   .icicle .drop{position:absolute;top:0;width:1px;background:linear-gradient(180deg,rgba(90,110,115,.45),rgba(90,110,115,.18))}
-  .icicle .dot{position:absolute;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;animation:glow 3.4s ease-in-out infinite}
-  .icicle .dot.w{background:#fffdf1;box-shadow:0 0 7px 2px rgba(255,196,86,.85),0 0 0 1px rgba(205,155,60,.30)}
-  .icicle .dot.r{background:#e23a2e;box-shadow:0 0 7px 2px rgba(226,58,46,.55)}
-  @keyframes glow{0%,100%{opacity:1}50%{opacity:.45}}
+  .icicle .dot{position:absolute;left:50%;width:4.5px;height:4.5px;margin-left:-2.25px;border-radius:50%;animation:glow 2.2s ease-in-out infinite;will-change:opacity,transform}
+  .icicle .dot.t2{animation-name:glow2}
+  .icicle .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;animation:halo 2.2s ease-in-out infinite;animation-duration:inherit;animation-delay:inherit;pointer-events:none}
+  .icicle .dot.t2::after{animation-name:halo2}
+  .icicle .dot.w{background:#fffdf1;box-shadow:0 0 5px 1px rgba(255,230,185,.85),0 0 0 1px rgba(205,155,60,.22)}
+  .icicle .dot.w::after{background:radial-gradient(circle,rgba(255,240,212,.8) 0%,rgba(255,220,165,.26) 45%,rgba(255,220,165,0) 72%)}
+  .icicle .dot.r{background:#e99a8a;box-shadow:0 0 6px 1.5px rgba(214,120,102,.55)}
+  .icicle .dot.r::after{background:radial-gradient(circle,rgba(240,170,155,.55) 0%,rgba(214,120,102,.20) 45%,rgba(214,120,102,0) 72%)}
+  /* Irregular twinkle: a quick bright sparkle, a settle, a second
+     smaller flare — every bulb gets its own speed and offset in JS,
+     so the strands shimmer rather than pulse together. */
+  @keyframes glow{
+    0%,100%{opacity:.78;transform:scale(.92)}
+    18%{opacity:1;transform:scale(1.16)}
+    42%{opacity:.86;transform:scale(1)}
+    66%{opacity:.7;transform:scale(.88)}
+    84%{opacity:.96;transform:scale(1.08)}
+  }
+  @keyframes glow2{
+    0%,100%{opacity:.96;transform:scale(1.08)}
+    26%{opacity:.72;transform:scale(.9)}
+    52%{opacity:1;transform:scale(1.18)}
+    78%{opacity:.82;transform:scale(.96)}
+  }
+  @keyframes halo{0%,100%{opacity:.25;transform:scale(.7)}10%{opacity:1;transform:scale(1.35)}38%{opacity:.8;transform:scale(1.1)}55%{opacity:.1;transform:scale(.6)}74%{opacity:.7;transform:scale(1)}}
+  @keyframes halo2{0%,100%{opacity:.75;transform:scale(1.05)}16%{opacity:.12;transform:scale(.62)}44%{opacity:1;transform:scale(1.4)}78%{opacity:.18;transform:scale(.68)}90%{opacity:.6;transform:scale(.95)}}
   .hero .icicle{z-index:2;height:220px}
   .hero .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.14))}
   @media(max-width:640px){.icicle{height:118px}}
 
-  /* Love Actually mantra */
-  .love-mantra{max-width:720px;margin:6px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:38px 40px 32px;box-shadow:0 16px 36px rgba(11,79,90,.10);position:relative;overflow:hidden}
-  .love-mantra .icicle{height:64px}
-  .love-mantra blockquote{margin:18px 0 0}
-  .love-mantra blockquote p{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.75;font-weight:400;letter-spacing:0;color:var(--ink)}
+  /* Love Actually mantra — an evening card, so the white and red
+     strands can trickle all the way through the whole quote, top to
+     bottom, behind the words. The wires stay barely-there and the
+     bulbs small, so the quote reads cleanly through the light. */
+  /* Santa Claus red: warm classic red, bright white lights like fur trim */
+  .love-mantra{max-width:720px;margin:6px auto 0;text-align:left;background:linear-gradient(180deg,#c1272d 0%,#ad1f28 52%,#9c1b24 100%);border:1px solid rgba(255,231,200,.55);border-radius:20px;padding:44px 44px 36px;box-shadow:0 20px 42px rgba(120,20,28,.28),inset 0 0 0 5px rgba(255,253,245,.14);position:relative;overflow:hidden}
+  .love-mantra .icicle .dot.r,.merry .icicle .dot.r{background:#ffe9b8;box-shadow:0 0 7px 2px rgba(255,214,150,.8)}
+  .love-mantra .icicle{top:0;bottom:0;height:auto;z-index:0}
+  .love-mantra .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 60%,rgba(255,255,255,.05))}
+  .love-mantra blockquote{margin:0;position:relative;z-index:1}
+  .love-mantra blockquote p{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.8;font-weight:400;letter-spacing:0;color:#fffaf0;text-shadow:0 1px 9px rgba(92,10,16,.55),0 0 3px rgba(92,10,16,.45)}
   .love-mantra blockquote p::before,.love-mantra blockquote p::after{content:""}
-  .love-mantra blockquote p .last{font-weight:700;color:var(--teal-deep)}
-  @media(prefers-color-scheme:dark){.love-mantra blockquote p .last{color:var(--sun-soft)}}
-  .love-mantra cite{display:block;margin-top:22px;text-align:right;font-style:italic;font-family:Georgia,serif;font-size:1rem;color:var(--coral-deep)}
-  @media(prefers-color-scheme:dark){.love-mantra cite{color:var(--sun-soft)}}
-  @media(max-width:640px){.love-mantra{padding:30px 24px 26px}}
+  .love-mantra blockquote p .last{font-weight:700;color:#fffdf1;text-shadow:0 0 14px rgba(255,230,185,.75),0 1px 9px rgba(92,10,16,.55)}
+  .love-mantra cite{display:block;margin-top:24px;text-align:right;font-style:italic;font-family:Georgia,serif;font-size:1rem;color:#ffe3cf;text-shadow:0 1px 8px rgba(92,10,16,.55)}
+  @media(max-width:640px){.love-mantra{padding:34px 26px 30px}.love-mantra .icicle{height:auto}}
 
   /* Christmas board */
-  .merry{position:relative;overflow:hidden;background:linear-gradient(180deg,#0f3a30,#155040);border-radius:8px;text-align:center;padding:58px 16px 26px;margin-bottom:26px}
+  .merry{position:relative;overflow:hidden;background:linear-gradient(180deg,#c1272d,#9c1b24);box-shadow:inset 0 0 0 5px rgba(255,253,245,.14);border-radius:8px;text-align:center;padding:58px 16px 26px;margin-bottom:26px}
   .merry .icicle{height:92px}
   .merry .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12))}
   .merry h3{font-family:"Caveat",cursive;font-size:clamp(2.6rem,7vw,3.8rem);line-height:1;margin:0;color:#fffdf1;font-weight:700;text-shadow:0 0 18px rgba(255,220,150,.55)}
-  .merry p{margin:6px 0 0;color:#d8efe6;font-size:1.25rem;font-weight:600}
+  .merry p{margin:6px 0 0;color:#ffe9dc;font-size:1.25rem;font-weight:600}
   .board-day{font-family:"Permanent Marker",cursive;font-weight:400;color:#c22f1d;font-size:1.25rem;margin:26px 0 6px;transform:rotate(-.4deg)}
   .board-day:first-of-type{margin-top:4px}
   .pick-match small{display:block;font-size:1.08rem;color:#5a6a86;font-weight:600}
+
+  /* Strands through the rest of the page (never over Nina's tribute):
+     fine wires, small warm-white bulbs, one red now and then, sitting
+     quietly behind the words. */
+  .lit{position:relative;overflow:hidden}
+  .lit>.icicle{z-index:0;height:205px}
+  .lit>.wrap{position:relative;z-index:1}
+  .cape .icicle .drop,.contact .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.10))}
+  .contact .icicle .dot.r{background:#fff1e8;box-shadow:0 0 7px 2px rgba(255,214,170,.75)}
+  @media(max-width:640px){.lit>.icicle{height:130px}}
+
+  /* Hanukkah — its own quiet panel, navy and brass, no Christmas lights */
+  .hanukkah{padding:10px 0 64px;background:var(--paper)}
+  .hanukkah-card{max-width:720px;margin:0 auto;text-align:center;background:linear-gradient(180deg,#162e4e 0%,#10243e 58%,#0d1e34 100%);border:1px solid rgba(216,180,106,.35);border-radius:20px;padding:42px 30px 36px;box-shadow:0 20px 42px rgba(13,30,52,.28);position:relative;overflow:hidden}
+  .hanukkah-card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(216,180,106,.28);border-radius:14px;pointer-events:none}
+  .menorah{width:min(380px,88%);height:auto;margin:0 auto;display:block;position:relative}
+  .hanukkah-card h2{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(2.4rem,6vw,3.3rem);line-height:1;color:#fffdf1;margin:14px 0 6px;text-shadow:0 0 18px rgba(240,200,120,.35)}
+  .hanukkah-card p{margin:0;color:#c4d2e6;font-size:1.02rem;font-weight:500;letter-spacing:.02em}
+  .flame{transform-origin:center;transform-box:fill-box;animation:flicker 2.4s ease-in-out infinite}
+  .flame-glow{animation:halo 2.4s ease-in-out infinite}
+  @keyframes flicker{0%,100%{transform:scale(1) rotate(-1.5deg);opacity:.92}30%{transform:scale(1.12,1.2) rotate(1.5deg);opacity:1}55%{transform:scale(.94,.9) rotate(-2deg);opacity:.85}78%{transform:scale(1.06,1.12) rotate(1deg);opacity:1}}
+  .books .top-tribute{border-radius:20px;border:1px solid var(--line);margin:28px 0}
+  .books .top-tribute .wrap{width:100%}
+
+  .holiday-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:22px;max-width:880px;margin:0 auto;align-items:stretch}
+  @media(max-width:760px){.holiday-grid{grid-template-columns:1fr;max-width:520px}}
+  .tree-card{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 20px 42px rgba(13,30,52,.28);background:#12362e;display:flex;flex-direction:column}
+  .tree-card img{width:100%;height:auto;display:block}
+  .tree-card figcaption{padding:16px 20px 18px;text-align:center;color:#fffdf1;font-family:"Caveat",cursive;font-weight:700;font-size:2.2rem;line-height:1}
+  .holiday-grid .hanukkah-card{max-width:none;margin:0;display:flex;flex-direction:column;justify-content:center}
+
+  /* One plaza, one place: the real tall tree and rink, the menorah
+     beside it, presents at their feet. */
+  .plaza{display:grid;grid-template-columns:1.18fr .82fr;max-width:980px;margin:0 auto;background:linear-gradient(180deg,#c1272d 0%,#ad1f28 55%,#981a23 100%);border:1px solid rgba(255,231,200,.55);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(120,20,28,.30),inset 0 0 0 5px rgba(255,253,245,.12)}
+  .plaza-photo{margin:0;position:relative;min-height:780px}
+  .plaza-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+  .plaza-photo figcaption{position:absolute;left:12px;bottom:10px;font-size:.68rem;color:rgba(255,255,255,.82);background:rgba(8,18,30,.55);padding:3px 8px;border-radius:999px}
+  .plaza-photo figcaption a{color:#fff}
+  .plaza-side{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px 30px}
+  .plaza-merry{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(2.7rem,5vw,3.6rem);line-height:1;color:#fffdf1;margin:0;text-shadow:0 0 20px rgba(255,220,150,.4)}
+  .plaza-line{margin:12px 0 0;color:#ffe9dc;font-size:1.05rem;line-height:1.55;font-weight:500}
+  .plaza-rule{width:64px;height:1px;background:rgba(255,253,241,.85);box-shadow:0 0 8px rgba(255,230,185,.8);margin:26px 0 22px}
+  .plaza .menorah{width:min(300px,92%)}
+  .plaza-hanukkah{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(2.3rem,4.5vw,3rem);line-height:1;color:#fffdf1;margin:12px 0 6px;text-shadow:0 0 18px rgba(240,200,120,.35)}
+  .plaza-sub{margin:0;color:#ffe9dc;font-size:.98rem;font-weight:500}
+  .presents{width:min(320px,96%);height:auto;margin-top:28px;display:block}
+  @media(max-width:760px){.plaza{grid-template-columns:1fr;max-width:540px}.plaza-photo{min-height:620px}.plaza-side{padding:34px 24px 28px}}
+  /* This week's light color, kept readable: anything that was a yellow
+     fill is now bright warm white like a bulb, with the bulbs' own warm
+     halo and a fine warm edge so it still reads as a shape on pale paper.
+     Text on it stays near-black; text in it only ever sits on the dark
+     photo, the teal, or Santa red. */
+  .music-btn,.hero-badge,.fact-num,.now-reading-label{
+    box-shadow:inset 0 0 0 1px rgba(214,170,95,.7),0 0 16px rgba(255,230,185,.95),0 0 4px rgba(255,230,185,.7);
+  }
+  .stamp-inner{box-shadow:inset 0 0 0 1px rgba(214,170,95,.7),inset 0 0 14px rgba(255,230,185,.9)}
+  .milano-art{box-shadow:0 24px 50px rgba(255,92,57,.18),0 0 0 1px rgba(214,170,95,.55),0 0 26px rgba(255,230,185,.9)}
+  .hero h1 .pop{text-shadow:0 0 22px rgba(255,230,185,.85),0 0 6px rgba(255,240,212,.7),0 2px 24px rgba(0,0,0,.38)}
+  .cape .kicker,.cape-note strong,.book-cover-kicker{text-shadow:0 0 12px rgba(255,230,185,.65)}
+  /* A little giving post under the plaza: Santa red like the mantra,
+     the same twinkling strands falling through it, one question. */
+  .giving{max-width:720px;margin:26px auto 0;text-align:center;position:relative;overflow:hidden;background:linear-gradient(180deg,#c1272d 0%,#ad1f28 52%,#9c1b24 100%);color:#fffaf0;border:1px solid rgba(255,231,200,.55);border-radius:20px;padding:46px 40px 36px;box-shadow:0 20px 42px rgba(120,20,28,.28),inset 0 0 0 5px rgba(255,253,245,.14)}
+  .giving .icicle{top:0;bottom:0;height:auto;z-index:0}
+  .giving .icicle .drop{background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 60%,rgba(255,255,255,.05))}
+  .giving-in{position:relative;z-index:1}
+  .kite{width:150px;height:auto;margin:0 auto 2px;display:block;filter:drop-shadow(0 0 10px rgba(255,230,185,.55))}
+  .giving h2{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(3rem,8vw,4.4rem);line-height:1;margin:0 0 14px;color:#fffdf1;text-shadow:0 0 22px rgba(255,220,150,.65),0 1px 10px rgba(92,10,16,.5)}
+  .giving p{margin:0 auto;max-width:540px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.05rem,2.4vw,1.2rem);line-height:1.75;text-shadow:0 1px 9px rgba(92,10,16,.55)}
+  .giving-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+  .giving-links .btn{min-height:54px;text-align:center;background:#fffdf1;color:#7d1420;box-shadow:0 0 20px rgba(255,230,185,.75),0 8px 20px rgba(92,10,16,.3)}
+  .giving-links .btn:hover{background:#fff6df}
+  .giving-sign{margin-top:20px;font-family:"Caveat",cursive;font-weight:700;font-size:1.7rem;line-height:1.15;color:#fffdf1;text-shadow:0 0 14px rgba(255,220,150,.5)}
+  @media(max-width:640px){.giving{padding:38px 24px 32px}.giving .icicle{height:auto}.giving-links .btn{flex:1 1 100%}}
+  /* Patriots game now ends the board, so no rule under it */
+  .board .pick-featured{border-bottom:0;margin-bottom:0;padding-bottom:6px}
+
+  /* This week, simply: one quiet harbor-blue evening behind the whole
+     site, and delicate warm-white strings running all the way through
+     it, top to bottom, so there is no blank white anywhere. Less is
+     more: fine wires, small soft bulbs, one subtle red string now and
+     then, the cream cards and Santa-red panels left clean. Nina's
+     tribute is a solid, quiet card with no lights on it at all. */
+  body{background:#0a2e3e;color:#f7f3ea}
+  header{background:rgba(8,36,49,.94);border-bottom:1px solid rgba(255,238,205,.12);color:#f7f3ea}
+  .brand span em{color:#ff9a7d}
+  .nav-links a{color:#eef4f2}
+  .nav-links a:hover{background:rgba(255,253,241,.10)}
+  .nav-links a.btn-mail{background:#147d8c;color:#fff}
+  .menu-btn{background:rgba(255,253,241,.08);color:#f7f3ea;border-color:rgba(255,238,205,.25)}
+  @media (max-width:760px){
+    .nav-links{background:#0c3446;border-color:rgba(255,238,205,.18);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  }
+  .mantra,.music-player,.hanukkah,.weekend,.sunday,#about,#what-i-do,
+  .cape,#eats,#milano,.books,.heart,.note-section{background:transparent}
+  .music-player{border-bottom:1px solid rgba(255,238,205,.10)}
+  .music-player-copy span,.music-tribute{color:#c9d8dc}
+  .ticker{background:#9c1b24}
+  .contact{background:linear-gradient(180deg,#c1272d 0%,#ad1f28 52%,#9c1b24 100%)}
+  footer{background:#07212d}
+
+  /* Words that sit straight on the evening */
+  .kicker{color:#ffb08c}
+  .cape .kicker{color:#fffdf1}
+  .section-head p,.about-copy p,.whatido-copy p,.flowers-caption,
+  .birthday-strip p,.birthday-photos figcaption,.note-head p.lead-note,
+  .cape .section-head p,.heart-closing p,.books-note{color:#ccdade}
+  .about-copy p strong,.milano-recent,.heart-closing .together{color:#fffdf1}
+  #milano .milano-grid p:not(.kicker){color:#ccdade!important}
+  .milano-recent .arrow{color:#ff8a72}
+  .cape-note{color:#e6efec}
+  .mantra-wave{color:#ffe6b9;opacity:.75}
+  .note-status{color:#fffdf1}
+  .section-head,.about-copy,.whatido-copy,.note-head,.birthday-strip,
+  .heart-closing,.cape-note,.mantra .kicker,.milano-recent{
+    text-shadow:0 1px 14px rgba(3,17,25,.75),0 0 3px rgba(3,17,25,.6);
+  }
+  #milano .milano-grid>div{text-shadow:0 1px 14px rgba(3,17,25,.75)}
+  #milano .fact-list{text-shadow:none}
+
+  /* The clean cream surfaces, the same in both color schemes, with
+     dark words so everything stays easy to read */
+  .event-card,.card,.fact-list li,.now-reading,.heart-box,.postcard{
+    background:#fffdf6;color:#10222b;border-color:rgba(255,238,205,.2);
+    box-shadow:0 18px 38px rgba(2,14,20,.35);
+  }
+  .event-card p.desc,.card p,.fact-list span,.now-reading p.desc,
+  .heart-box p{color:#2f4a56}
+  .event-meta,.now-reading .byline{color:#10222b}
+  .event-meta span,.now-reading .byline span{color:#c23a20}
+  .card a.card-link,.heart-box a{color:#0d6273}
+  .photo-strip figure{background:#fffdf6;border-color:#fffdf6}
+  .photo-strip figcaption{background:#fffdf6;color:#2f4a56}
+  .about-photo,.milano-gallery figure,.birthday-photos img{border-color:#fffdf6}
+  .swap-strip{background:#f6f0e2;color:#10222b;border-color:rgba(13,98,115,.4);box-shadow:0 18px 38px rgba(2,14,20,.3)}
+  .swap-strip p{color:#2f4a56}
+  .swap-strip .btn-ghost,.postcard .btn-ghost{color:#0d6273;border-color:#0d6273}
+  .swap-strip .btn-ghost:hover,.postcard .btn-ghost:hover{background:#eefaf6}
+  .postcard{border-color:rgba(255,238,205,.25)}
+  .postcard::before{border-color:rgba(13,98,115,.16)}
+  .field label{color:#10222b}
+  .field label span,.address-lines,.postcard-foot .hint{color:#2f4a56}
+  .address-lines strong{color:#10222b}
+  .field input,.field textarea,.field select{background:#ffffff;color:#10222b;border-color:rgba(13,98,115,.22)}
+  .postcard-foot{border-top-color:rgba(13,98,115,.16)}
+
+  /* Nina's tribute: quiet, solid, no lights on it */
+  .books .top-tribute{background:#f7f2e7;border-color:rgba(255,238,205,.25);box-shadow:0 18px 38px rgba(2,14,20,.35);position:relative;z-index:2}
+  .top-tribute p{color:#10222b}
+  .top-tribute-quote cite{color:#2f4a56}
+  .top-tribute a{color:#0d6273}
+
+  /* The strings themselves: full height, fine wire, small soft bulbs */
+  .icicle,.lit>.icicle,.hero .icicle,.merry .icicle{top:0;bottom:0;height:auto}
+  .hero .icicle{z-index:1;opacity:.6}
+  .hero-inner{position:relative;z-index:2}
+  .music-player-inner{z-index:1}
+  .merry h3,.merry p{position:relative;z-index:1}
+  .icicle .drop,.hero .icicle .drop,.cape .icicle .drop,.contact .icicle .drop,
+  .merry .icicle .drop,.love-mantra .icicle .drop,.giving .icicle .drop{
+    background:linear-gradient(180deg,rgba(255,238,205,.13),rgba(255,238,205,.08));
+  }
+  .icicle .dot{width:4.5px;height:4.5px;margin-left:-2.25px;will-change:auto}
+  .icicle .dot::after{inset:-7px}
+  .icicle .dot.w{
+    background:#fffef8;
+    box-shadow:0 0 7px 1.5px rgba(255,228,178,.78),0 0 19px rgba(255,214,150,.24);
+  }
+  .icicle .dot.w::after{background:radial-gradient(circle,rgba(255,242,216,.75) 0%,rgba(255,222,168,.22) 48%,rgba(255,222,168,0) 74%)}
+  .icicle .dot.r{
+    background:#f58a76;
+    box-shadow:0 0 7px 1.5px rgba(232,106,90,.48),0 0 18px rgba(214,80,68,.20);
+  }
+  .icicle .dot.r::after{background:radial-gradient(circle,rgba(248,178,162,.5) 0%,rgba(232,106,90,.16) 48%,rgba(232,106,90,0) 74%)}
+  /* A slow, soft twinkle, easy on the eyes: the bulbs breathe, they
+     never flash, and each one keeps its own time. */
+  @keyframes glow{0%,100%{opacity:.76}35%{opacity:1}70%{opacity:.86}}
+  @keyframes glow2{0%,100%{opacity:1}45%{opacity:.74}80%{opacity:.92}}
+  @keyframes halo{0%,100%{opacity:.35}35%{opacity:.9}70%{opacity:.55}}
+  @keyframes halo2{0%,100%{opacity:.9}45%{opacity:.3}80%{opacity:.7}}
+  /* Clean surfaces stay clean: no evening shadow on the whiteboard,
+     and photo frames are solid while their pictures arrive. */
+  .board .section-head{text-shadow:none}
+  .milano-gallery figure,.about-photo{background:#10394c}
+  .contact .wrap{text-shadow:0 1px 14px rgba(92,10,16,.55)}
+  .contact .btn{text-shadow:none}
 </style>
 </head>
 <body>
@@ -802,11 +1020,11 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Jess Cape Cod home">
-      <img class="brand-dot" src="/img-cec402a5b5.png" alt="" width="36" height="36" />
+      <img class="brand-dot" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTYgNjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSmVzcyBDYXBlIENvZCBhbmNob3Igd2l0aCBhIHN0YXIgb24gdG9wLCBhIGxpdHRsZSBtZW5vcmFoIG9uIG9uZSBzaWRlIGFuZCBhIGxpdHRsZSBDaHJpc3RtYXMgdHJlZSBvbiB0aGUgb3RoZXIiPgogIDxyZWN0IHdpZHRoPSIxMTYiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBhNDI1MCIvPgogIDwhLS0gbGl0dGxlIG1lbm9yYWggLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTNiZDcyIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0xNyA0NyBDIDExLjYgNDgsIDUgNDMsIDUgMzQiIC8+PHBhdGggZD0iTTE3IDQ3IEMgMTIuOSA0OCwgOCA0MywgOCAzNCIgLz48cGF0aCBkPSJNMTcgNDcgQyAxNC4zIDQ4LCAxMSA0MywgMTEgMzQiIC8+PHBhdGggZD0iTTE3IDQ3IEMgMTUuNyA0OCwgMTQgNDMsIDE0IDM0IiAvPjxwYXRoIGQ9Ik0xNyA0NyBDIDE4LjQgNDgsIDIwIDQzLCAyMCAzNCIgLz48cGF0aCBkPSJNMTcgNDcgQyAxOS43IDQ4LCAyMyA0MywgMjMgMzQiIC8+PHBhdGggZD0iTTE3IDQ3IEMgMjEuMSA0OCwgMjYgNDMsIDI2IDM0IiAvPjxwYXRoIGQ9Ik0xNyA0NyBDIDIyLjQgNDgsIDI5IDQzLCAyOSAzNCIgLz4KICAgIDxwYXRoIGQ9Ik0xNyAyOSBWNTEiLz48cGF0aCBkPSJNMTEgNTQgSDIzIi8+CiAgPC9nPgogIDxyZWN0IHg9IjQuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iNSIgY3k9IjI0LjYiIHI9IjEuMjUiIGZpbGw9IiNmZmZkZjEiLz48cmVjdCB4PSI3LjIiIHk9IjI3IiB3aWR0aD0iMS42IiBoZWlnaHQ9IjciIHJ4PSIuOCIgZmlsbD0iI2ZmZjZkZiIvPjxjaXJjbGUgY3g9IjgiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMTAuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMTEiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMTMuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMTQiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMTkuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMjIuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMjMiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMjUuMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMjguMiIgeT0iMjciIHdpZHRoPSIxLjYiIGhlaWdodD0iNyIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMjkiIGN5PSIyNC42IiByPSIxLjI1IiBmaWxsPSIjZmZmZGYxIi8+PHJlY3QgeD0iMTYuMiIgeT0iMjEiIHdpZHRoPSIxLjYiIGhlaWdodD0iOCIgcng9Ii44IiBmaWxsPSIjZmZmNmRmIi8+PGNpcmNsZSBjeD0iMTciIGN5PSIxOC40IiByPSIxLjkiIGZpbGw9IiNmZmZkZjEiLz4KICA8IS0tIEplc3MncyBleGlzdGluZyBhbmNob3IgbG9nbywgdW5jaGFuZ2VkLCBjZW50ZXJlZCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNiAwKSI+CiAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMxIiByPSIyMy41IiBmaWxsPSIjZmZlNmI5IiBvcGFjaXR5PSIuNDUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMxIiByPSIyMSIgZmlsbD0iI2ZmZmRmMSIvPgogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE0MjUwIiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxNyIgcj0iNC4yIiBmaWxsPSIjZmZmZGYxIi8+CiAgICAgIDxwYXRoIGQ9Ik0zMiAyMS41IFY0NyIvPgogICAgICA8cGF0aCBkPSJNMjIuNSAyOC41IEg0MS41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNi41IDM2LjUgQzE2LjUgNDUgMjMgNTAuNSAzMiA1MC41IEM0MSA1MC41IDQ3LjUgNDUgNDcuNSAzNi41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNi41IDM2LjUgTDEyLjggNDAuMiBNMTYuNSAzNi41IEwyMC4yIDQwLjIiIHN0cm9rZS13aWR0aD0iMy42Ii8+CiAgICAgIDxwYXRoIGQ9Ik00Ny41IDM2LjUgTDQzLjggNDAuMiBNNDcuNSAzNi41IEw1MS4yIDQwLjIiIHN0cm9rZS13aWR0aD0iMy42Ii8+CiAgICA8L2c+CiAgICA8cGF0aCBkPSJNOCA1Ni41IFExNiA1Mi41IDI0IDU2LjUgVDQwIDU2LjUgVDU2IDU2LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0OTE5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+CiAgPCEtLSBzdGFyIGF0IHRoZSB0b3Agb2YgdGhlIGFuY2hvciAtLT4KICA8cG9seWdvbiBwb2ludHM9IjU4LjAsMi4zIDU5LjksNi45IDY0LjgsNy4zIDYxLjEsMTAuNSA2Mi4yLDE1LjMgNTguMCwxMi43IDUzLjgsMTUuMyA1NC45LDEwLjUgNTEuMiw3LjMgNTYuMSw2LjkiIGZpbGw9IiNmZmYzY2YiIHN0cm9rZT0iI2MxMjcyZCIgc3Ryb2tlLXdpZHRoPSIxLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIGxpdHRsZSBDaHJpc3RtYXMgdHJlZSAtLT4KICA8Zz4KICAgIDxwYXRoIGQ9Ik05OSAxNyBMMTA3IDMwIEgxMDMuNSBMMTEwIDQxIEgxMDYgTDExMiA1MSBIODYgTDkyIDQxIEg4OCBMOTQuNSAzMCBIOTEgWiIgZmlsbD0iIzFkN2E1ZiIvPgogICAgPHJlY3QgeD0iOTcuMiIgeT0iNTEiIHdpZHRoPSIzLjYiIGhlaWdodD0iNC41IiByeD0iMSIgZmlsbD0iIzhhNWEzNSIvPgogICAgPGNpcmNsZSBjeD0iOTkiIGN5PSIyNyIgcj0iMS41IiBmaWxsPSIjZmZmZGYxIi8+PGNpcmNsZSBjeD0iOTQuNSIgY3k9IjM2IiByPSIxLjUiIGZpbGw9IiNlMjQ5M2YiLz48Y2lyY2xlIGN4PSIxMDMiIGN5PSIzNyIgcj0iMS41IiBmaWxsPSIjZmZmZGYxIi8+PGNpcmNsZSBjeD0iOTciIGN5PSI0NSIgcj0iMS41IiBmaWxsPSIjZmZmZGYxIi8+PGNpcmNsZSBjeD0iMTA1IiBjeT0iNDciIHI9IjEuNCIgZmlsbD0iI2UyNDkzZiIvPjxjaXJjbGUgY3g9IjkxLjUiIGN5PSI0NyIgcj0iMS40IiBmaWxsPSIjZmZmZGYxIi8+CiAgICA8cG9seWdvbiBwb2ludHM9Ijk5LjAsMTAuOSAxMDAuMCwxMy4yIDEwMi40LDEzLjQgMTAwLjUsMTUuMCAxMDEuMSwxNy40IDk5LjAsMTYuMSA5Ni45LDE3LjQgOTcuNSwxNS4wIDk1LjYsMTMuNCA5OC4wLDEzLjIiIGZpbGw9IiNmZmZkZjEiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Jess Cape Cod anchor with a star on top, a little menorah to the left and a little Christmas tree to the right" width="86" height="47" />
       <span>Jess <em>Cape Cod</em></span>
     </a>
     <div class="nav-actions">
-      <button class="music-btn" id="musicBtn" type="button" aria-expanded="true" aria-controls="musicPlayer" aria-label="Pause In Your Eyes by Peter Gabriel">
+      <button class="music-btn" id="musicBtn" type="button" aria-expanded="true" aria-controls="musicPlayer" aria-label="Pause All You Need Is Love by The Beatles">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.36V5.6c0-.83.5-1.57 1.27-1.88l9-3.6A2 2 0 0 1 20 2v11.5a3.5 3.5 0 1 1-2-3.16V6.24l-9 3.6v8.66z"/></svg>
         <span class="music-label">Play a song</span>
         <span class="music-state" id="musicState" aria-hidden="true"></span>
@@ -828,42 +1046,46 @@
     </nav>
   </div>
 </header>
-<div class="icicle-host" aria-hidden="true"><div class="icicle" data-icicle="mix"></div></div>
 
-<div class="music-player" id="musicPlayer">
+<main id="top">
+  <!-- THIS WEEK'S MANTRA -->
+  <section class="lit mantra" aria-label="This week's mantra">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
+    <div class="wrap mantra-inner" style="max-width:780px">
+      <p class="kicker">This week&rsquo;s mantra</p>
+      <div class="love-mantra">
+        <div class="icicle" data-icicle="white" data-sparse="mantra" aria-hidden="true"></div>
+        <blockquote>
+          <p>&ldquo;Whenever I get gloomy with the state of the world, I think about the arrivals gate at Heathrow Airport. General opinion&rsquo;s starting to make out that we live in a world of hatred and greed, but I don&rsquo;t see that. It seems to me that love is everywhere. Often, it&rsquo;s not particularly dignified or newsworthy, but it&rsquo;s always there - fathers and sons, mothers and daughters, husbands and wives, boyfriends, girlfriends, old friends. When the planes hit the Twin Towers, as far as I know, none of the phone calls from the people on board were messages of hate or revenge - they were all messages of love. <span class="last">If you look for it, I&rsquo;ve got a sneaky feeling you&rsquo;ll find that love actually is all around.</span>&rdquo;</p>
+          <cite>&mdash; <em>Love Actually</em></cite>
+        </blockquote>
+      </div>
+      <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
+    </div>
+  </section>
+
+
+<div class="lit music-player" id="musicPlayer">
+  <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
   <div class="wrap music-player-inner">
     <div class="music-player-copy">
-      <strong>In Your Eyes</strong>
-      <span>Peter Gabriel &bull; In Your Eyes</span>
-      <p class="music-tribute">This song is a tribute to Nina Riggs, author of The Bright Hour.</p>
+      <strong>All You Need Is Love</strong>
+      <span>The Beatles &bull; All You Need Is Love</span>
+      <p class="music-tribute">Love actually is all around.</p>
     </div>
     <div class="music-embed" id="musicEmbed" aria-hidden="true">
-      <iframe id="ytFrame" title="YouTube player: In Your Eyes by Peter Gabriel" width="1" height="1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
+      <iframe id="ytFrame" title="YouTube player: All You Need Is Love by The Beatles" width="1" height="1" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
     </div>
   </div>
 </div>
 
-<main id="top">
-  <section class="top-tribute" aria-label="Tribute to Nina Riggs">
-    <div class="wrap">
-      <div class="top-tribute-scene">
-        <img loading="lazy" class="top-tribute-photo" src="/img-0a31a571b1.jpg" alt="The Bright Hour by Nina Riggs standing slightly and turning to the right, with a bright sunbeam and a colorful nebula that resembles a brain behind it" width="1400" height="933" />
-      </div>
-      <p>For Nina</p>
-      <blockquote class="top-tribute-quote">
-        <p>&ldquo;There is life this hour. Let us make good use of time.&rdquo;</p>
-        <cite>&mdash; Nina Riggs, <em>The Bright Hour</em></cite>
-      </blockquote>
-      <a href="https://fundrazr.com/NinaRiggsPoetryFoundation" target="_blank" rel="noopener">Donate to the Nina Riggs Poetry Foundation</a>
-    </div>
-  </section>
   <!-- HERO -->
   <section class="hero" style="padding:0">
     <div class="hero-media" aria-hidden="true">
       <img loading="lazy" src="/img-8e31a9088d.jpg" alt="" />
     </div>
     
-    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
+    <div class="icicle" data-icicle="white" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <span class="hero-badge">Orleans &bull; Cape Cod &bull; Massachusetts</span>
       <h1>Jess.<br><span class="pop">Cape Cod</span> is home.</h1>
@@ -888,23 +1110,46 @@
     </div>
   </div>
 
-  <!-- THIS WEEK'S MANTRA -->
-  <section class="mantra" aria-label="This week's mantra">
-    <div class="wrap mantra-inner" style="max-width:780px">
-      <p class="kicker">This week&rsquo;s mantra</p>
-      <div class="love-mantra">
-        <div class="icicle" data-icicle="mix" data-short="1" aria-hidden="true"></div>
-        <blockquote>
-          <p>&ldquo;Whenever I get gloomy with the state of the world, I think about the arrivals gate at Heathrow Airport. General opinion&rsquo;s starting to make out that we live in a world of hatred and greed, but I don&rsquo;t see that. It seems to me that love is everywhere. Often, it&rsquo;s not particularly dignified or newsworthy, but it&rsquo;s always there - fathers and sons, mothers and daughters, husbands and wives, boyfriends, girlfriends, old friends. When the planes hit the Twin Towers, as far as I know, none of the phone calls from the people on board were messages of hate or revenge - they were all messages of love. <span class="last">If you look for it, I&rsquo;ve got a sneaky feeling you&rsquo;ll find that love actually is all around.</span>&rdquo;</p>
-          <cite>&mdash; <em>Love Actually</em></cite>
-        </blockquote>
+  <!-- THE PLAZA: tree, rink, menorah and presents, all in one place -->
+  <section class="lit hanukkah" aria-label="Merry Christmas and Happy Hanukkah">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="plaza">
+        <figure class="plaza-photo">
+          <img loading="lazy" src="/img-9c9fe94b2c.jpg" alt="The real Rockefeller Center Christmas tree at night, towering over the golden Prometheus statue and the skating rink below, with skaters on the ice" loading="lazy" />
+          <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:New_York_Christmas_tree_and_skating-rink.jpg" target="_blank" rel="noopener">Gabriel Rodr&iacute;guez</a>, cropped, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a></figcaption>
+        </figure>
+        <div class="plaza-side">
+          <h2 class="plaza-merry">Merry Christmas</h2>
+          <p class="plaza-line">The tree, the rink,<br>everybody together.</p>
+          <div class="plaza-rule" aria-hidden="true"></div>
+          <svg class="menorah" viewBox="0 0 360 198" role="img" aria-label="A brass Hanukkah menorah with nine lit candles"><defs><radialGradient id="flameGlow"><stop offset="0%" stop-color="#ffe9b0" stop-opacity=".85"/><stop offset="45%" stop-color="#f5c86e" stop-opacity=".28"/><stop offset="100%" stop-color="#f5c86e" stop-opacity="0"/></radialGradient><linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ecd193"/><stop offset="55%" stop-color="#c9a35c"/><stop offset="100%" stop-color="#9d7c3e"/></linearGradient></defs><circle cx="24" cy="26" r="1.3" fill="#dbe6f5" opacity=".65"/><circle cx="70" cy="14" r="1" fill="#dbe6f5" opacity=".65"/><circle cx="132" cy="20" r="1.2" fill="#dbe6f5" opacity=".65"/><circle cx="228" cy="12" r="1" fill="#dbe6f5" opacity=".65"/><circle cx="292" cy="22" r="1.3" fill="#dbe6f5" opacity=".65"/><circle cx="340" cy="38" r="1" fill="#dbe6f5" opacity=".65"/><circle cx="52" cy="58" r="0.9" fill="#dbe6f5" opacity=".65"/><circle cx="316" cy="66" r="0.9" fill="#dbe6f5" opacity=".65"/><path d="M180 148 C 102 163, 38 135, 38 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 122 159, 74 131, 74 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 142 154, 110 126, 110 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 161 150, 146 122, 146 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 199 150, 214 122, 214 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 218 154, 250 126, 250 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 238 159, 286 131, 286 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 148 C 258 163, 322 135, 322 94" fill="none" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/><path d="M180 70 L180 168" stroke="url(#brass)" stroke-width="4.5" stroke-linecap="round"/><circle cx="180" cy="128" r="7" fill="none" stroke="url(#brass)" stroke-width="2.6"/><circle cx="180" cy="152" r="4.5" fill="url(#brass)"/><path d="M158 182 C166 170 194 170 202 182 Z" fill="url(#brass)"/><rect x="146" y="182" width="68" height="4.5" rx="2.2" fill="url(#brass)"/><circle class="flame-glow" style="animation-delay:0s" cx="38" cy="53" r="17" fill="url(#flameGlow)"/><rect x="34.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M30 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:0s"><path d="M38 43 C 43 52, 42 59, 38 61 C 34 59, 33 52, 38 43 Z" fill="#f7c65c"/><path d="M38 50 C 40.6 55, 40 58.5, 38 60 C 36 58.5, 35.4 55, 38 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-0.7s" cx="74" cy="53" r="17" fill="url(#flameGlow)"/><rect x="70.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M66 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-0.7s"><path d="M74 43 C 79 52, 78 59, 74 61 C 70 59, 69 52, 74 43 Z" fill="#f7c65c"/><path d="M74 50 C 76.6 55, 76 58.5, 74 60 C 72 58.5, 71.4 55, 74 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-1.4s" cx="110" cy="53" r="17" fill="url(#flameGlow)"/><rect x="106.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M102 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-1.4s"><path d="M110 43 C 115 52, 114 59, 110 61 C 106 59, 105 52, 110 43 Z" fill="#f7c65c"/><path d="M110 50 C 112.6 55, 112 58.5, 110 60 C 108 58.5, 107.4 55, 110 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-0.3s" cx="146" cy="53" r="17" fill="url(#flameGlow)"/><rect x="142.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M138 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-0.3s"><path d="M146 43 C 151 52, 150 59, 146 61 C 142 59, 141 52, 146 43 Z" fill="#f7c65c"/><path d="M146 50 C 148.6 55, 148 58.5, 146 60 C 144 58.5, 143.4 55, 146 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-1.9s" cx="180" cy="31" r="17" fill="url(#flameGlow)"/><rect x="176.6" y="40" width="6.8" height="30" rx="2" fill="#f6efdd"/><path d="M172 70 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-1.9s"><path d="M180 21 C 185 30, 184 37, 180 39 C 176 37, 175 30, 180 21 Z" fill="#f7c65c"/><path d="M180 28 C 182.6 33, 182 36.5, 180 38 C 178 36.5, 177.4 33, 180 28 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-0.9s" cx="214" cy="53" r="17" fill="url(#flameGlow)"/><rect x="210.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M206 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-0.9s"><path d="M214 43 C 219 52, 218 59, 214 61 C 210 59, 209 52, 214 43 Z" fill="#f7c65c"/><path d="M214 50 C 216.6 55, 216 58.5, 214 60 C 212 58.5, 211.4 55, 214 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-0.15s" cx="250" cy="53" r="17" fill="url(#flameGlow)"/><rect x="246.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M242 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-0.15s"><path d="M250 43 C 255 52, 254 59, 250 61 C 246 59, 245 52, 250 43 Z" fill="#f7c65c"/><path d="M250 50 C 252.6 55, 252 58.5, 250 60 C 248 58.5, 247.4 55, 250 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-1.2s" cx="286" cy="53" r="17" fill="url(#flameGlow)"/><rect x="282.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M278 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-1.2s"><path d="M286 43 C 291 52, 290 59, 286 61 C 282 59, 281 52, 286 43 Z" fill="#f7c65c"/><path d="M286 50 C 288.6 55, 288 58.5, 286 60 C 284 58.5, 283.4 55, 286 50 Z" fill="#fff0c0"/></g><circle class="flame-glow" style="animation-delay:-1.7s" cx="322" cy="53" r="17" fill="url(#flameGlow)"/><rect x="318.6" y="62" width="6.8" height="32" rx="2" fill="#f6efdd"/><path d="M314 94 h16 l-3.5 7 h-9 Z" fill="url(#brass)"/><g class="flame" style="animation-delay:-1.7s"><path d="M322 43 C 327 52, 326 59, 322 61 C 318 59, 317 52, 322 43 Z" fill="#f7c65c"/><path d="M322 50 C 324.6 55, 324 58.5, 322 60 C 320 58.5, 319.4 55, 322 50 Z" fill="#fff0c0"/></g></svg>
+          <h2 class="plaza-hanukkah">Happy Hanukkah</h2>
+          <p class="plaza-sub">Love and light from Cape Cod</p>
+          <svg class="presents" viewBox="0 0 340 118" role="img" aria-label="Wrapped presents in deep green, burgundy and navy with gold ribbon"><defs><linearGradient id="goldR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98f45"/><stop offset=".5" stop-color="#ecd193"/><stop offset="1" stop-color="#b98f45"/></linearGradient></defs><ellipse cx="170" cy="110" rx="158" ry="6" fill="#000" opacity=".28"/>
+<g><rect x="18" y="52" width="108" height="58" rx="3" fill="#173f33"/><rect x="12" y="42" width="120" height="14" rx="3" fill="#1d4c3e"/><rect x="66" y="42" width="12" height="68" fill="url(#goldR)"/><path d="M72 42 C48 14 20 24 30 38 C38 48 62 46 72 42 C82 46 106 48 114 38 C124 24 96 14 72 42Z" fill="none" stroke="#d9b96f" stroke-width="5"/></g>
+<g><rect x="132" y="66" width="82" height="44" rx="3" fill="#5d1f26"/><rect x="127" y="57" width="92" height="12" rx="3" fill="#6e2630"/><rect x="168" y="57" width="10" height="53" fill="url(#goldR)"/><path d="M173 57 C154 34 132 42 140 53 C146 61 165 60 173 57 C181 60 200 61 206 53 C214 42 192 34 173 57Z" fill="none" stroke="#d9b96f" stroke-width="4.5"/></g>
+<g><rect x="220" y="46" width="98" height="64" rx="3" fill="#1b2f52"/><rect x="214" y="36" width="110" height="14" rx="3" fill="#233a63"/><rect x="263" y="36" width="12" height="74" fill="url(#goldR)"/><path d="M269 36 C247 10 221 19 230 32 C237 42 259 40 269 36 C279 40 301 42 308 32 C317 19 291 10 269 36Z" fill="none" stroke="#d9b96f" stroke-width="5"/></g></svg>
+        </div>
       </div>
-      <div class="mantra-wave" aria-hidden="true">~ ~ ~</div>
+      <div class="giving">
+        <div class="icicle" data-icicle="white" data-sparse="panel" aria-hidden="true"></div>
+        <div class="giving-in">
+          <svg class="kite" viewBox="0 0 180 130" aria-hidden="true"><g transform="rotate(8 90 42)"><path d="M90 6 L122 40 L90 46 Z" fill="#fffdf1"/><path d="M90 6 L58 40 L90 46 Z" fill="#14919e"/><path d="M58 40 L90 82 L90 46 Z" fill="#fff6df"/><path d="M122 40 L90 82 L90 46 Z" fill="#0d6273"/><path d="M90 6 L122 40 L90 82 L58 40 Z" fill="none" stroke="#fffdf1" stroke-width="2" stroke-linejoin="round"/><path d="M58 40 H122 M90 6 V82" stroke="rgba(156,27,36,.45)" stroke-width="1.4"/></g><path d="M84 84 C 66 96, 96 102, 78 114 C 66 122, 76 128, 70 130" fill="none" stroke="rgba(255,253,241,.85)" stroke-width="1.6" stroke-linecap="round"/><g fill="#fffdf1"><circle cx="74" cy="94" r="3"/><circle cx="90" cy="104" r="2.6"/><circle cx="76" cy="115" r="3"/><circle cx="70" cy="127" r="2.4"/></g><g fill="#ffe6b9" opacity=".55"><circle cx="74" cy="94" r="7"/><circle cx="76" cy="115" r="7"/></g></svg>
+          <h2>Do you believe?</h2>
+          <p>Love actually is all around. If you&rsquo;re looking for a way to give this week, give where it lands. Flying Kites helps girls in rural Kenya thrive through school. Every little bit counts.</p>
+          <div class="giving-links">
+            <a class="btn" href="https://flyingkites.org/donate/" target="_blank" rel="noopener">Donate to Flying Kites</a>
+          </div>
+          <p class="giving-sign">Merry Christmas and Happy Hanukkah</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- THIS WEEKEND -->
-  <section class="weekend" id="weekend">
+  <section class="lit weekend" id="weekend">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       
       <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center">
@@ -930,11 +1175,12 @@
   </section>
 
   <!-- THIS SUNDAY -->
-  <section class="sunday" id="sunday">
+  <section class="lit sunday" id="sunday">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
      <div class="board">
       <div class="merry">
-        <div class="icicle" data-icicle="white" aria-hidden="true"></div>
+        <div class="icicle" data-icicle="white" data-sparse="panel" aria-hidden="true"></div>
         <h3>Merry Christmas</h3>
         <p>with love from Cape Cod &#10022;</p>
       </div>
@@ -959,17 +1205,13 @@
           <a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="New York Jets to beat the New England Patriots">New York Jets</a>
         </div>
       </article>
-      <div class="pick-list">
-        <div class="pick-row"><span class="pick-time">1:00 PM</span><span class="pick-match"><span style="color:#c22f1d">Wild Card: </span>Cleveland Browns at Baltimore Ravens<small>1:00 PM ET &bull; CBS &bull; M&amp;T Bank Stadium</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Cleveland Browns to beat the Baltimore Ravens">Browns</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Baltimore Ravens to beat the Cleveland Browns">Ravens</a></span></div>
-        <div class="pick-row"><span class="pick-time">4:25 PM</span><span class="pick-match">San Francisco 49ers at Kansas City Chiefs<small>4:25 PM ET &bull; CBS &bull; Arrowhead</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="San Francisco 49ers to beat the Kansas City Chiefs">49ers</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Kansas City Chiefs to beat the San Francisco 49ers">Chiefs</a></span></div>
-        <div class="pick-row"><span class="pick-time">8:20 PM</span><span class="pick-match">Jacksonville Jaguars at Dallas Cowboys<small>8:20 PM ET &bull; NBC &bull; AT&amp;T Stadium</small></span><span class="pick-btns"><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Jacksonville Jaguars to beat the Dallas Cowboys">Jaguars</a><a class="pick-btn" href="#note" data-note-topic="My Sunday pick" data-note-pick="Dallas Cowboys to beat the Jacksonville Jaguars">Cowboys</a></span></div>
-      </div>
      </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about">
+  <section class="lit" id="about">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap about-grid">
       <div class="about-copy">
         <p class="kicker">About</p>
@@ -991,7 +1233,8 @@
   </section>
 
   <!-- WHAT I DO -->
-  <section id="what-i-do">
+  <section class="lit" id="what-i-do">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
         <h2>What I do</h2>
@@ -1004,7 +1247,8 @@
   </section>
 
   <!-- CAPE LIFE -->
-  <section class="cape" id="cape">
+  <section class="lit cape" id="cape">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Cape life</p>
@@ -1057,7 +1301,8 @@
   </section>
 
   <!-- GOOD EATS -->
-  <section id="eats">
+  <section class="lit" id="eats">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Good eats</p>
@@ -1100,7 +1345,8 @@
   </section>
 
   <!-- MILANO -->
-  <section id="milano">
+  <section class="lit" id="milano">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap milano-grid">
       <figure class="milano-art" style="margin:0">
         <img loading="lazy" src="/img-d54b64dd76.jpg" alt="Close-up of Milano, a brown and gray tabby cat, looking up at the camera with wide green eyes, curled against a soft cream blanket" />
@@ -1137,7 +1383,8 @@
   </section>
 
   <!-- BOOKS CORNER -->
-  <section class="books" id="books">
+  <section class="lit books" id="books">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The books corner</p>
@@ -1155,6 +1402,19 @@
           <p class="desc">A memoir of living and dying, about love, family, and holding on to the bright moments in the time we have. This is the one open on the table at home right now.</p>
         </div>
       </article>
+  <section class="top-tribute" aria-label="Tribute to Nina Riggs">
+    <div class="wrap">
+      <div class="top-tribute-scene">
+        <img loading="lazy" class="top-tribute-photo" src="/img-0a31a571b1.jpg" alt="The Bright Hour by Nina Riggs standing slightly and turning to the right, with a bright sunbeam and a colorful nebula that resembles a brain behind it" width="1400" height="933" />
+      </div>
+      <p>For Nina</p>
+      <blockquote class="top-tribute-quote">
+        <p>&ldquo;There is life this hour. Let us make good use of time.&rdquo;</p>
+        <cite>&mdash; Nina Riggs, <em>The Bright Hour</em></cite>
+      </blockquote>
+      <a href="https://fundrazr.com/NinaRiggsPoetryFoundation" target="_blank" rel="noopener">Donate to the Nina Riggs Poetry Foundation</a>
+    </div>
+  </section>
       <div class="swap-strip">
         <h3>What are you reading now?</h3>
         <p>Let's swap. Tell me what's on your nightstand, and I'll share what's next on mine. A recommendation from a real person beats any list.</p>
@@ -1167,7 +1427,8 @@
   </section>
 
   <!-- HEART -->
-  <section class="heart" id="heart">
+  <section class="lit heart" id="heart">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">What matters</p>
@@ -1200,7 +1461,8 @@
   </section>
 
   <!-- LEAVE A NOTE -->
-  <section class="note-section" id="note">
+  <section class="lit note-section" id="note">
+    <div class="icicle" data-icicle="mix" aria-hidden="true"></div>
     <div class="wrap">
       <div class="note-head">
         <p class="kicker">A little mailbox</p>
@@ -1265,7 +1527,8 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
+  <section class="lit contact" id="contact">
+    <div class="icicle" data-icicle="white" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kicker" style="color:#fff;opacity:.9">Say hello</p>
       <h2>The best way to get in touch is email.</h2>
@@ -1310,7 +1573,7 @@
       });
     }
 
-    /* Music — "In Your Eyes" starts on its own when the page loads.
+    /* Music — "All You Need Is Love" starts on its own when the page loads.
        Browsers block autoplay with sound, so the embed starts muted and
        the sound turns on at the first tap, key press, or scroll anywhere
        on the page — no button press needed. The header button remains as
@@ -1334,7 +1597,7 @@
     var musicLoaded = !!ytFrame;
     function setMusicState(){
       if(musicState) musicState.textContent = musicPlaying ? 'Playing' : (musicLoaded ? 'Paused' : '');
-      if(musicBtn) musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause In Your Eyes by Peter Gabriel' : 'Play In Your Eyes by Peter Gabriel');
+      if(musicBtn) musicBtn.setAttribute('aria-label', musicPlaying ? 'Pause All You Need Is Love by The Beatles' : 'Play All You Need Is Love by The Beatles');
     }
     function ytCommand(func, args){
       if(!ytFrame || !ytFrame.contentWindow) return;
@@ -1345,7 +1608,7 @@
       ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytFrame', channel: 'widget' }), 'https://www.youtube.com');
     }
     if(ytFrame){
-      ytFrame.src = 'https://www.youtube.com/embed/kU8OJAOMbPg?autoplay=1&mute=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fjesscapecod.com&widget_referrer=https%3A%2F%2Fjesscapecod.com%2Fjess-cape-cod';
+      ytFrame.src = 'https://www.youtube.com/embed/Mki34tyoCp0?autoplay=1&mute=1&playsinline=1&rel=0&cc_load_policy=0&enablejsapi=1&origin=https%3A%2F%2Fjesscapecod.com&widget_referrer=https%3A%2F%2Fjesscapecod.com%2Fjess-cape-cod';
       var listenTries = 0;
       var listenTimer = setInterval(function(){
         listenTries++;
@@ -1490,29 +1753,46 @@
       });
     }
 
-    /* Delicate icicle lights: small warm-white (and a few red) dots on
-       fine drops of different lengths. Decorative only. */
+    /* The light strings: delicate full-height strands running all the
+       way through every section, so no background is left blank. Small
+       soft warm-white bulbs on a fine wire, one subtle red string now
+       and then, and the mantra strung further apart so the quote has
+       room to breathe. Decorative only. */
     function buildLights(){
       var hosts=document.querySelectorAll('[data-icicle]');
       for(var h=0;h<hosts.length;h++){
-        var el=hosts[h], mode=el.getAttribute('data-icicle'), short=el.getAttribute('data-short');
+        var el=hosts[h], mode=el.getAttribute('data-icicle'), sparse=el.getAttribute('data-sparse');
         el.innerHTML='';
-        var w=el.clientWidth||window.innerWidth, gap=36, n=Math.max(4,Math.floor(w/gap));
+        var w=el.clientWidth||0, boxH=el.clientHeight||0;
+        if(!w||!boxH) continue;
+        var small=window.innerWidth<=640;
+        /* Further apart where the words matter most. */
+        var gap = sparse==='mantra' ? (small?132:184)
+                : sparse            ? 142
+                : el.closest('.hero') ? 138
+                : (small?84:122);
+        var step = sparse==='mantra' ? 92 : sparse ? 84 : 80;
+        var n=Math.max(2,Math.round(w/gap));
         var seed=7+h*13;
         function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
-        for(var i=0;i<=n;i++){
-          var len=short?22+rnd()*34:(i%3===0?150+rnd()*62:i%3===1?92+rnd()*46:52+rnd()*36);
-          if(window.innerWidth<=640&&!short)len*=0.78;
+        for(var i=0;i<n;i++){
           var d=document.createElement('span');d.className='drop';
-          d.style.left=(14+i*(w-28)/n)+'px';d.style.height=len+'px';
-          var dots=Math.max(2,Math.round(len/22));
-          for(var j=0;j<dots;j++){
+          /* A breath of irregularity, the way real strings hang. */
+          d.style.left=((i+.5)*w/n+((i*37)%17)-8)+'px';d.style.height=boxH+'px';
+          var myStep=step+((i*13)%11)-5;
+          /* One quiet red string in seven; the rest warm white. */
+          var red = mode==='mix' && i%7===3;
+          /* Each strand starts at its own height, so the bulbs never
+             line up in rows. */
+          var y=16+((i*31)%myStep);
+          for(; y<boxH-6; y+=myStep){
             var dot=document.createElement('span');
-            var red=mode==='mix'&&((i+j*2)%5===3);
-            dot.className='dot '+(red?'r':'w');
-            dot.style.top=(8+j*(len-12)/Math.max(1,dots-1||1))+'px';
-            if(j===dots-1)dot.style.top=(len-4)+'px';
-            dot.style.animationDelay=(-rnd()*3.4)+'s';
+            dot.className='dot '+(red?'r':'w')+(rnd()>.5?' t2':'');
+            dot.style.top=y+'px';
+            /* Its own slow speed and moment, so each bulb twinkles alone. */
+            var dur=3.8+rnd()*2.6;
+            dot.style.animationDuration=dur+'s';
+            dot.style.animationDelay=(-rnd()*dur)+'s';
             d.appendChild(dot);
           }
           el.appendChild(d);
@@ -1520,6 +1800,10 @@
       }
     }
     buildLights();
+    /* Once fonts settle the mantra card may change height; rebuild so
+       its strands still reach the bottom of the quote. */
+    window.addEventListener('load',buildLights);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildLights);
     var lightTimer;window.addEventListener('resize',function(){clearTimeout(lightTimer);lightTimer=setTimeout(buildLights,180);});
   })();
 </script>
